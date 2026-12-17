@@ -152,7 +152,7 @@ nav .links a.act::after{transform:scaleX(1)}
   <div class="wrap stats rv" style="--d:.4s">
     <div><b>6+</b><span>Years in SAP SD consulting</span></div>
     <div><b>5</b><span>Industries worked across</span></div>
-    <div><b>7</b><span>Custom solutions built</span></div>
+    <div><b>8</b><span>Custom solutions built</span></div>
   </div>
 </header>
 
@@ -209,9 +209,9 @@ nav .links a.act::after{transform:scaleX(1)}
 .js .flow:not(.in) b,.js .flow:not(.in) span{opacity:0;transform:translateY(14px)}
 .flow b{display:block;font-family:var(--disp);font-size:18px;margin-bottom:10px}
 .flow span{display:inline-block;margin:0 6px 6px 0;padding:4px 11px;border-radius:999px;background:#E3EEFB;color:#0D47A1;font-size:13px;font-weight:600}
-.deck{position:relative;height:var(--ch,360px);margin-top:84px;clip-path:inset(-100px -40px 0 -40px);touch-action:pan-y;border-radius:28px}
+.deck{position:relative;height:var(--ch,360px);margin-top:84px;clip-path:inset(-100px -40px 0 -40px);touch-action:pan-y;border-radius:28px;transition:height .45s cubic-bezier(.2,.7,.2,1)}
 .deck:focus-visible{outline:2px solid var(--acc2);outline-offset:4px}
-.card{position:absolute;left:0;right:0;top:0;height:var(--ch,360px);overflow:hidden;padding:clamp(24px,3.4vw,48px);border-radius:28px;background:radial-gradient(520px circle at var(--x,100%) var(--y,0%),rgb(90 176 240/.14),transparent 62%),var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 -10px 30px rgb(11 31 58/.08),0 1px 2px rgb(11 31 58/.06);transform-origin:50% 0;will-change:transform}
+.card{position:absolute;left:0;right:0;top:0;height:var(--ch,360px);overflow:hidden;padding:clamp(24px,3.4vw,48px);border-radius:28px;background:radial-gradient(520px circle at var(--x,100%) var(--y,0%),rgb(90 176 240/.14),transparent 62%),var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 -10px 30px rgb(11 31 58/.08),0 1px 2px rgb(11 31 58/.06);transform-origin:50% 0;will-change:transform;transition:height .45s cubic-bezier(.2,.7,.2,1)}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#E9EFF6;opacity:var(--dim,0);pointer-events:none;z-index:3}
 .card.air{background:radial-gradient(560px circle at var(--x,0%) var(--y,100%),rgb(90 176 240/.22),transparent 62%),#0B1F3A;border-color:#0B1F3A}
 .card.air::after{background:#0B1F3A}
@@ -250,6 +250,130 @@ nav .links a.act::after{transform:scaleX(1)}
 .card.ov .chain li{opacity:1;transform:none;transition-delay:calc(.35s + var(--k) * .12s)}
 .card.ov .chain li::after{transform:scaleX(1);transition-delay:calc(.5s + var(--k) * .12s)}
 .card.ov .chain li::before{opacity:1;transition-delay:calc(.75s + var(--k) * .12s)}
+.grp li span{display:block;font-weight:700;margin-bottom:4px}
+.grp em{display:inline-block;margin:6px 6px 0 0;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--acc);font-style:normal;font-size:13px;font-weight:600;line-height:1.3}
+.two{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}
+.two li:nth-child(2){grid-column:span 2}
+.two li:nth-child(2)::after,.two li:nth-child(2)::before{display:none}
+.pf.hasacc{justify-content:flex-start}
+.acc{flex:1 1 auto;display:flex;gap:14px;min-height:0}
+.opt{flex:1 1 0;min-width:150px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:18px 20px;border:1px solid var(--chipb);border-radius:18px;background:var(--chip);cursor:pointer;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1),border-color .3s,background-color .3s}
+.opt:hover,.opt.on{border-color:var(--acc)}
+.opt:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.acc.pick .opt:not(.on){display:none}
+.acc.pick .opt.on{flex-grow:1;justify-content:flex-start;padding:0;border:0;background:none;cursor:default}
+.acc.pick .opt.on .oh{font-size:20px}
+.card.hasacc.ov{padding-top:28px;padding-bottom:28px}
+.card.hasacc{transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.pf[class*=picked-] .pfh{display:none}
+.pff{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sw{display:none;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 8px;border-radius:999px;border:1px solid var(--acc);background:var(--wash);color:var(--ink);font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;transition:background-color .2s}
+.sw:hover{background:var(--wash2)}
+.sw b{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--acc);color:var(--on);font-size:12px}
+.pf[class*=picked-] .sw{display:inline-flex}
+.pf.picked-a .sw[data-o=a],.pf.picked-b .sw[data-o=b],.pf.picked-c .sw[data-o=c],.pf.picked-d .sw[data-o=d]{display:none!important}
+.ob .chain{gap:24px}
+.ob .chain li{padding:10px 10px 12px;font-size:13.5px;line-height:1.35}
+.ob .chain li b{width:24px;height:24px;font-size:11.5px;margin-bottom:6px}
+.ob .grp li span{font-size:13.5px;margin-bottom:3px}
+.ob .grp em{display:inline;margin:0;padding:0;background:none;border-radius:0;color:var(--mute);font-weight:500;font-size:12.5px}
+.ob .grp em:not(:last-of-type)::after{content:" · "}
+.ob .chain li:not(:last-child)::after{width:20px}
+.ob .chain li:not(:last-child)::before{left:calc(100% + 13px)}
+.acc.pick .three{grid-template-columns:repeat(6,minmax(0,1fr))}
+.acc.pick .three li:nth-child(3)::after,.acc.pick .three li:nth-child(3)::before{display:block}
+.oh{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;line-height:1.25;color:var(--ink)}
+.oh b{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:var(--acc);color:var(--on);font-size:14px}
+.oq{margin:0;color:var(--mute);font-size:14px}
+.oq::after{content:" →";color:var(--acc);font-weight:700}
+.ob{display:none}
+.opt.on .ob{display:block;margin-top:6px}
+.opt.on .oq,.acc.pick .opt:not(.on) .oq{display:none}
+.opt.on .chain li{animation:rise2 .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.12s + var(--k) * .08s)}
+.opt.on .chain li:not(:last-child)::after{animation:grow .35s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.34s + var(--k) * .08s)}
+.opt.on .chain li:not(:last-child)::before{animation:fadein .2s both;animation-delay:calc(.52s + var(--k) * .08s)}
+@keyframes rise2{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes grow{from{transform:scale(0)}}
+@keyframes fadein{from{opacity:0}}
+.acc-ghost{position:absolute;z-index:3;pointer-events:none;border:1px solid var(--acc);background:var(--wash);border-radius:18px}
+.ob .chain:not(.three){grid-auto-columns:minmax(0,300px)}
+.four .opt{padding:16px 18px}.four .oh{font-size:16.5px}
+.pf.fk{gap:18px}
+.pf.ig{justify-content:flex-start;gap:12px}
+.ig .igph2{display:none;margin:0}
+.ig .sys small{display:block;margin:0;color:var(--mute);font-weight:600;font-size:12.5px}
+.igh{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.igh h4{margin:0;font-family:var(--disp);font-size:clamp(19px,1.9vw,24px);font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.igc{flex:none;color:var(--acc);font-weight:700;font-size:14px}
+.igt{display:flex;flex-direction:column;gap:5px}
+.igph,.igd{display:grid;grid-template-columns:repeat(15,minmax(0,1fr))}
+.igph span{margin:0 4px;padding-bottom:3px;border-bottom:2px solid var(--line);color:var(--mute);font-size:11.5px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s,border-color .3s}
+.igph span.on{color:var(--acc);border-color:var(--acc)}
+.igd{position:relative;justify-items:center}
+.igbar{position:absolute;top:50%;left:calc(100% / 30);right:calc(100% / 30);height:2px;margin-top:-1px;background:var(--line)}
+.igbar i{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.dt{position:relative;z-index:1;display:grid;place-items:center;width:22px;height:22px;padding:0;border-radius:50%;border:1px solid var(--chipb);background:var(--card);color:var(--mute);font:700 11px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s,transform .3s,box-shadow .3s}
+.dt:hover{border-color:var(--acc)}
+.dt.done{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.dt.now{background:var(--acc);border-color:var(--acc);color:var(--on);transform:scale(1.22);box-shadow:0 0 0 5px var(--soft)}
+.igp{display:grid;grid-template-columns:172px minmax(0,1fr) 172px;gap:18px;min-height:141px}
+.sys{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:12px 16px;border-radius:16px;border:1px solid var(--chipb);background:var(--chip);transition:border-color .35s,background-color .35s,box-shadow .35s}
+.sys b{font-size:18px;font-weight:800;line-height:1.2}
+.sys .sn{margin:6px 0 0;color:var(--acc);font-weight:700;font-size:13px;line-height:1.35;min-height:1.35em}
+.sys .sn:empty{visibility:hidden}
+.sys .sn.fresh{animation:rise2 .45s cubic-bezier(.2,.7,.2,1) both .15s}
+.sys.rx{border-color:var(--acc)}
+.sys.on{border-color:var(--acc);background:var(--wash);box-shadow:0 0 0 4px var(--soft)}
+.lane{display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0}
+.lane > *{animation:igIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes igIn{from{opacity:0;transform:translateX(var(--dx,24px))}}
+.igph2{display:none;color:var(--acc);font-weight:700;font-size:12.5px;text-align:center}
+.igs{margin:0;font-weight:700;font-size:15.5px;line-height:1.3;text-align:center}
+.igs i{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--soft);color:var(--acc);font-style:normal;font-size:11.5px;vertical-align:1px}
+.ign{margin:0;color:var(--mute);font-size:13.5px;font-weight:600;text-align:center}
+.fl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fr{position:relative;display:grid;place-items:center;min-height:32px;animation:igIn .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.08s + var(--r) * .09s)}
+.fr::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--acc);opacity:.55;animation:igLine .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.15s + var(--r) * .09s)}
+.fr.to-sap::before{transform-origin:left}.fr.to-ps::before{transform-origin:right}.fr.sync::before{transform-origin:center}
+@keyframes igLine{from{transform:scaleX(0)}}
+.fr::after{content:"";position:absolute;top:50%;margin-top:-5px;border:5px solid transparent}
+.fr.to-sap::after{right:-2px;border-left:8px solid var(--acc);border-right:0}
+.fr.to-ps::after{left:-2px;border-right:8px solid var(--acc);border-left:0}
+.fr.sync::after{right:-2px;border-left:8px solid var(--acc);border-right:0}
+.ahl{position:absolute;left:-2px;top:50%;margin-top:-5px;border:5px solid transparent;border-right:8px solid var(--acc);border-left:0}
+.fr span{position:relative;z-index:1;max-width:calc(100% - 40px);padding:5px 12px;border-radius:999px;border:1px solid var(--chipb);background:var(--card);font-size:13.5px;font-weight:600;line-height:1.3;text-align:center}
+.pk{position:absolute;top:50%;left:0;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--soft);opacity:0}
+.fr.to-sap .pk{animation:pkR 1.8s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(.6s + var(--r) * .3s)}
+.fr.to-ps .pk{animation:pkL 1.8s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(.6s + var(--r) * .3s)}
+.fr.sync .pk{animation:pkR 1.8s cubic-bezier(.45,0,.55,1) infinite .6s}.fr.sync .pk2{animation-name:pkL}
+@keyframes pkR{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 9px);opacity:0}}
+@keyframes pkL{0%{left:calc(100% - 9px);opacity:0}12%{opacity:1}88%{opacity:1}100%{left:0;opacity:0}}
+.igsp{flex:1 1 auto}
+.igb{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ghost);background:transparent;color:var(--ink);font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,opacity .2s}
+.igb:hover{border-color:var(--acc);color:var(--acc)}
+.igb.next{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.igb.next:hover{background:var(--acch);border-color:var(--acch);color:var(--on)}
+.igb:disabled{opacity:.35;cursor:default;pointer-events:none}
+abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+.ob .ls em{display:block;position:relative;padding-left:12px;margin-top:3px;line-height:1.35}
+.ob .ls em::before{content:"";position:absolute;left:1px;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.ob .ls em:not(:last-of-type)::after{content:none}
+.fork{flex:1 1 auto;display:flex;align-items:stretch;gap:24px;min-height:0}
+.fork .lead{flex:0 0 44%;align-self:center}
+.fork .lead li:last-child{border-color:var(--chipb)}
+.fork .lead li:last-child b{background:var(--soft);color:var(--acc)}
+.fork .lead li:last-child::after{content:"";position:absolute;top:50%;left:100%;width:24px;height:2px;margin-top:-1px;background:var(--acc);transform-origin:left;transform:scaleX(0);transition:transform .35s}
+.fork .acc{position:relative;flex:1 1 0;flex-direction:column;gap:14px;padding-left:30px}
+.fork .acc::before{content:"";position:absolute;left:0;top:calc((100% - 14px) / 4);bottom:calc((100% - 14px) / 4);width:24px;border:2px solid var(--acc);border-right:0;border-radius:12px 0 0 12px;opacity:0;transition:opacity .35s}
+.card.ov .fork .acc::before{opacity:1;transition-delay:.85s}
+.fork .opt{flex:1 1 0;min-width:0;padding:12px 18px;gap:4px}
+.fork .acc:not(.pick) .opt{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.fork .oh{font-size:16.5px}.fork .acc:not(.pick) .oq{font-size:13.5px;white-space:nowrap}
+.pf[class*=picked-] .lead{display:none}
+.pf[class*=picked-] .fork .acc{padding-left:0}
+.pf[class*=picked-] .fork .acc::before{display:none}
+.three{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+.three li:nth-child(3)::after,.three li:nth-child(3)::before{display:none}
 @media (max-width:860px),(hover:none){
 .cv{display:flex;flex-direction:column;gap:16px}
 .pd{height:auto;grid-template-columns:minmax(0,1fr);align-content:start;gap:18px}
@@ -266,6 +390,9 @@ nav .links a.act::after{transform:scaleX(1)}
 .chain li:not(:last-child)::after{top:100%;left:27px;width:2px;height:14px;margin:0;transform:scaleY(0);transform-origin:top}
 .card.ov .chain li:not(:last-child)::after{transform:scaleY(1)}
 .chain li:not(:last-child)::before{display:none}
+.two{grid-template-columns:minmax(0,1fr);row-gap:14px}.two li:nth-child(2){grid-column:auto}.two li:nth-child(2)::after{display:block}
+.acc{flex:0 0 auto;flex-direction:column}.opt{min-width:0}.acc.pick .opt,.acc.pick .opt.on{flex-grow:0}.acc.pick .three{grid-template-columns:minmax(0,1fr)}.ob .chain li:not(:last-child)::after{width:2px;height:10px}.ob .chain{gap:10px}.ob .chain li{padding:8px 12px}.pff .bk{display:none}.card.hasacc.ov{padding-top:20px;padding-bottom:20px}.igph{display:none}.ig .igph2{display:block}.igh{flex-direction:column;align-items:flex-start;gap:4px}.igbar{left:calc(100% / 30);right:calc(100% / 30)}.dt{width:18px;height:18px;font-size:9px}.dt.now{box-shadow:0 0 0 3px var(--soft)}.igp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ps sap" "lane lane";gap:10px;min-height:0}.sys.ps{grid-area:ps}.sys.sap{grid-area:sap}.lane{grid-area:lane;justify-content:flex-start;padding-top:4px}.sys{padding:10px 12px}.sys b{font-size:16px}.igb{padding:0 14px}.pff .igsp{display:none}.ig .pff{flex-wrap:nowrap;gap:8px}.ob .chain:not(.three){grid-auto-columns:minmax(0,1fr)}.pff{flex-wrap:wrap}.fork{flex-direction:column;gap:14px}.fork .lead{flex:none;align-self:stretch}.fork .lead li:last-child::after{top:100%;left:27px;width:2px;height:14px;margin:0;transform:scaleY(0);transform-origin:top}.card.ov .fork .lead li:last-child::after{transform:scaleY(1)}.fork .acc{padding-left:0;gap:10px}.fork .acc::before{display:none}.fork,.fork .acc,.fork .opt{flex:none}.fork .oh{white-space:nowrap}.four .opt{padding:12px 16px;gap:4px}.four .oq{font-size:13px}.three{grid-template-columns:minmax(0,1fr);row-gap:14px}.three li:nth-child(3)::after{display:block}
+.grp li{flex-wrap:wrap;align-items:center;row-gap:8px}.grp li span{flex:1 1 calc(100% - 44px);margin:0}.grp em{margin:0 2px 0 0}
 }
 .dnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
 .dnav span{min-width:7ch;text-align:center;color:var(--mute);font-weight:600;font-size:15px}
@@ -282,97 +409,173 @@ nav .links a.act::after{transform:scaleX(1)}
   <div class="wrap">
     <p class="kick rv">Solutions</p>
     <h2 data-split="w">Custom solutions I've designed and delivered</h2>
-    <p class="lead rv" style="margin-top:20px;--d:.2s">Each one started as a business process that standard SAP SD didn't handle. Six were built for real-estate developers, one for airport ground handling.</p>
+    <p class="lead rv" style="margin-top:20px;--d:.2s">Each one started as a business process that standard SAP SD didn't handle. Six were built for real-estate developers, one for construction and one for airport ground handling.</p>
 
     <p class="flowt rv">Where each solution sits in a real-estate sale</p>
     <div class="flow">
       <div style="--d:0.00s"><b>Booking</b><span>Salesforce to SAP integration</span><span>Brokerage module</span></div>
       <div style="--d:0.25s"><b>Billing and collections</b><span>Assured returns</span></div>
-      <div style="--d:0.50s"><b>Changes after booking</b><span>Area change</span><span>Transfer of ownership</span></div>
+      <div style="--d:0.50s"><b>Changes after booking</b><span>Area change</span><span>Change in applicant</span></div>
       <div style="--d:0.75s"><b>Exit</b><span>Unit cancellation</span></div>
     </div>
 
     <div class="deck rv" id="deck" tabindex="0" aria-label="Solutions. Scroll over the cards or use the arrow keys to flip through them">
-      <article class="card">
+      <article class="card hasacc">
         <div class="cv">
           <div class="pd">
-            <div><small>Real estate · 1 of 7</small><h3>Pre-sales (Salesforce) to post-sales (SAP) integration</h3><p>Bookings closed in Salesforce flow into SAP, creating the customer, sales order and payment schedule, so post-sales billing and collections start from the same data the sales team captured.</p></div>
-            <ul><li>Customer creation</li><li>Sales order and payment plan</li><li>One source of truth</li></ul>
+            <div><small>Real estate · 1 of 8</small><h3>Pre-sales (Salesforce) to post-sales (SAP) integration</h3><p>Two-way sync between Salesforce and SAP: inventory, milestones and discounts go out at launch, advances and bookings come in for finance approval, and statuses, demands and receipts flow back.</p></div>
+            <ul><li>Inventory and milestones to pre-sales</li><li>Advance and booking approved in SAP</li><li>Status, demand and receipts back</li></ul>
           </div>
           <button class="po" type="button" aria-label="Show the solution overview for Pre-sales (Salesforce) to post-sales (SAP) integration"><span>Solution overview</span><span class="arr" aria-hidden="true">→</span></button>
-          <div class="pf">
-            <div class="pfh"><small>Solution overview</small><h4>Pre-sales (Salesforce) to post-sales (SAP) integration</h4></div>
-            <ol class="chain"><li style="--k:0"><b>1</b><span>Booking closed in Salesforce</span></li><li style="--k:1"><b>2</b><span>Booking sent to SAP</span></li><li style="--k:2"><b>3</b><span>Customer (BP) created</span></li><li style="--k:3"><b>4</b><span>Sales order for the unit</span></li><li style="--k:4"><b>5</b><span>Payment plan attached</span></li><li style="--k:5"><b>6</b><span>Billing and collections begin</span></li></ol>
-            <button class="pb" type="button">← Back to details</button>
+          <div class="pf ig">
+            <div class="igh"><h4>Pre-sales to post-sales integration</h4><span class="igc" aria-live="polite">Step 1 of 15</span></div>
+            <div class="igt"><div class="igph"><span style="grid-column:1 / span 2">Project launch</span><span style="grid-column:3 / span 4">Advance</span><span style="grid-column:7 / span 4">Booking</span><span style="grid-column:11 / span 1">Collections</span><span style="grid-column:12 / span 4">Post-sales activities</span></div><div class="igd"><i class="igbar" aria-hidden="true"><i></i></i><button class="dt" type="button" data-i="0" aria-label="Go to step 1">1</button><button class="dt" type="button" data-i="1" aria-label="Go to step 2">2</button><button class="dt" type="button" data-i="2" aria-label="Go to step 3">3</button><button class="dt" type="button" data-i="3" aria-label="Go to step 4">4</button><button class="dt" type="button" data-i="4" aria-label="Go to step 5">5</button><button class="dt" type="button" data-i="5" aria-label="Go to step 6">6</button><button class="dt" type="button" data-i="6" aria-label="Go to step 7">7</button><button class="dt" type="button" data-i="7" aria-label="Go to step 8">8</button><button class="dt" type="button" data-i="8" aria-label="Go to step 9">9</button><button class="dt" type="button" data-i="9" aria-label="Go to step 10">10</button><button class="dt" type="button" data-i="10" aria-label="Go to step 11">11</button><button class="dt" type="button" data-i="11" aria-label="Go to step 12">12</button><button class="dt" type="button" data-i="12" aria-label="Go to step 13">13</button><button class="dt" type="button" data-i="13" aria-label="Go to step 14">14</button><button class="dt" type="button" data-i="14" aria-label="Go to step 15">15</button></div></div>
+            <div class="igp">
+              <div class="sys ps"><small>Pre-sales</small><b>Salesforce</b><p class="sn"></p></div>
+              <div class="lane" aria-live="polite"></div>
+              <div class="sys sap"><small>Post-sales</small><b>SAP</b><p class="sn"></p></div>
+            </div>
+            <div class="pff"><button class="pb" type="button" aria-label="Back to details">← Back<span class="bk"> to details</span></button><span class="igsp"></span><button class="igb prev" type="button">‹ Previous</button><button class="igb next" type="button">Next ›</button></div>
           </div>
         </div>
       </article>
       <article class="card">
         <div class="cv">
           <div class="pd">
-            <div><small>Real estate · 2 of 7</small><h3>Brokerage module</h3><p>Channel-partner brokerage on unit bookings: rates by project and partner, commission worked out on the booking value, and payouts tracked against each sale.</p></div>
-            <ul><li>Partner-wise rates</li><li>Commission on booking value</li><li>Payout tracking</li></ul>
+            <div><small>Real estate · 2 of 8</small><h3>Brokerage module</h3><p>Brokerage for channel partners: the rate comes from the brokerage master and each broker's payment policy is tagged. A daily BRS check marks brokerage ready for disbursement, and amounts from cancelled bookings are adjusted.</p></div>
+            <ul><li>Brokerage % from the master</li><li>Daily BRS check before disbursement</li><li>Adjustment for cancelled bookings</li></ul>
           </div>
           <button class="po" type="button" aria-label="Show the solution overview for Brokerage module"><span>Solution overview</span><span class="arr" aria-hidden="true">→</span></button>
           <div class="pf">
             <div class="pfh"><small>Solution overview</small><h4>Brokerage module</h4></div>
-            <ol class="chain"><li style="--k:0"><b>1</b><span>Unit booked through a channel partner</span></li><li style="--k:1"><b>2</b><span>Rate picked for the project and partner</span></li><li style="--k:2"><b>3</b><span>Commission worked out on booking value</span></li><li style="--k:3"><b>4</b><span>Brokerage approved</span></li><li style="--k:4"><b>5</b><span>Payout posted and tracked</span></li></ol>
+            <ol class="chain"><li style="--k:0"><b>1</b><span>Brokerage % from brokerage master</span></li><li style="--k:1"><b>2</b><span>Broker's payment policy tagged</span></li><li style="--k:2"><b>3</b><span>Daily system job for the <abbr title="Bank reconciliation statement">BRS</abbr> check</span></li><li style="--k:3"><b>4</b><span><abbr title="Bank reconciliation statement">BRS</abbr> matched, ready for disbursement</span></li><li style="--k:4"><b>5</b><span>Amount adjusted for cancelled bookings</span></li></ol>
             <button class="pb" type="button">← Back to details</button>
           </div>
         </div>
       </article>
-      <article class="card">
+      <article class="card hasacc">
         <div class="cv">
           <div class="pd">
-            <div><small>Real estate · 3 of 7</small><h3>Assured returns</h3><p>Handles the fixed returns a developer commits to buyers until possession: who is eligible, the amount due for each period, and the payout postings.</p></div>
-            <ul><li>Unit-wise eligibility</li><li>Period-wise calculation</li><li>Payout postings</li></ul>
+            <div><small>Real estate · 3 of 8</small><h3>Assured returns</h3><p>Returns committed on the terms agreed at booking. Before handover they accumulate, as a discount on the next invoice or a credit note with or without GST, or are paid out; after handover they are paid out only, less TDS.</p></div>
+            <ul><li>Pre-handover: accumulate or pay out</li><li>Credit notes with or without GST</li><li>Monthly or quarterly payout, less TDS</li></ul>
           </div>
           <button class="po" type="button" aria-label="Show the solution overview for Assured returns"><span>Solution overview</span><span class="arr" aria-hidden="true">→</span></button>
-          <div class="pf">
+          <div class="pf hasacc">
             <div class="pfh"><small>Solution overview</small><h4>Assured returns</h4></div>
-            <ol class="chain"><li style="--k:0"><b>1</b><span>Unit booked under the assured-return scheme</span></li><li style="--k:1"><b>2</b><span>Eligibility checked</span></li><li style="--k:2"><b>3</b><span>Amount worked out for each period</span></li><li style="--k:3"><b>4</b><span>Payout posted to the buyer</span></li><li style="--k:4"><b>5</b><span>Returns stop at possession</span></li></ol>
-            <button class="pb" type="button">← Back to details</button>
+            <div class="acc">
+              <div class="opt" data-o="a" tabindex="0" role="button" aria-expanded="false">
+                <div class="oh"><b>A</b><span>Pre-handover</span></div>
+                <p class="oq">Point here to see the steps</p>
+                <div class="ob"><ol class="chain grp ls"><li style="--k:1"><b>1</b><span>Terms and conditions agreed during booking</span></li><li style="--k:2"><b>2</b><span>Accumulation type</span><em>Discounted from the next targeted invoice</em><em>Credit note without GST</em><em>Credit note with GST</em></li><li style="--k:3"><b>3</b><span>Payout type</span><em>Fixed calculative amount, increased as per T&amp;C</em><em>Paid monthly or quarterly, posted to the customer account</em><em>Less of TDS</em></li></ol></div>
+              </div>
+              <div class="opt" data-o="b" tabindex="0" role="button" aria-expanded="false">
+                <div class="oh"><b>B</b><span>Post-handover</span></div>
+                <p class="oq">Point here to see the steps</p>
+                <div class="ob"><ol class="chain grp ls"><li style="--k:1"><b>1</b><span>Payout type only</span><em>Fixed calculative amount, increased as per T&amp;C</em><em>Paid monthly or quarterly, posted to the customer account</em><em>Less of TDS</em></li></ol></div>
+              </div>
+            </div>
+            <div class="pff"><button class="pb" type="button" aria-label="Back to details">← Back<span class="bk"> to details</span></button><button class="sw" type="button" data-o="a" aria-label="Show the pre-handover steps"><b>A</b>Pre-handover →</button><button class="sw" type="button" data-o="b" aria-label="Show the post-handover steps"><b>B</b>Post-handover →</button></div>
           </div>
         </div>
       </article>
-      <article class="card">
+      <article class="card hasacc">
         <div class="cv">
           <div class="pd">
-            <div><small>Real estate · 4 of 7</small><h3>Area change</h3><p>When a unit's area is revised after booking, the sale value is recalculated and the payment schedule updated, with debit or credit notes for the difference.</p></div>
-            <ul><li>Revised consideration</li><li>Updated payment schedule</li><li>Debit and credit notes</li></ul>
+            <div><small>Real estate · 4 of 8</small><h3>Area change</h3><p>The revised super and carpet area decides the route. An increase revises unbilled milestones and adds an independent area change milestone; a decrease revises them FIFO up to the capping, with any excess credited LIFO.</p></div>
+            <ul><li>Super and carpet area revised</li><li>Increase: independent area change milestone</li><li>Decrease: FIFO revision, LIFO credit notes</li></ul>
           </div>
           <button class="po" type="button" aria-label="Show the solution overview for Area change"><span>Solution overview</span><span class="arr" aria-hidden="true">→</span></button>
-          <div class="pf">
+          <div class="pf hasacc fk">
             <div class="pfh"><small>Solution overview</small><h4>Area change</h4></div>
-            <ol class="chain"><li style="--k:0"><b>1</b><span>Unit area revised after booking</span></li><li style="--k:1"><b>2</b><span>Sale value recalculated</span></li><li style="--k:2"><b>3</b><span>Payment schedule updated</span></li><li style="--k:3"><b>4</b><span>Debit or credit note raised</span></li><li style="--k:4"><b>5</b><span>Customer account settled</span></li></ol>
-            <button class="pb" type="button">← Back to details</button>
+            <div class="fork">
+              <ol class="chain lead"><li style="--k:0"><b>1</b><span>Enter updated super area &amp; carpet area</span></li><li style="--k:1"><b>2</b><span>System determines area increase or decrease</span></li></ol>
+              <div class="acc">
+                <div class="opt" data-o="a" tabindex="0" role="button" aria-expanded="false">
+                  <div class="oh"><b>A</b><span>If area increase</span></div>
+                  <p class="oq">Point here</p>
+                  <div class="ob"><ol class="chain grp"><li style="--k:1"><b>1</b><span>Enter updated super area &amp; carpet area</span></li><li style="--k:2"><b>2</b><span>System determines: area increase</span></li><li style="--k:3"><b>3</b><span>All unbilled milestones of the unit revised</span></li><li style="--k:4"><b>4</b><span>Area change milestone added at the end</span><em>Sum of the delta on billed milestones</em></li><li style="--k:5"><b>5</b><span>Area change milestone is independent</span><em>Billed with possession</em><em>Billed alone</em></li></ol></div>
+                </div>
+                <div class="opt" data-o="b" tabindex="0" role="button" aria-expanded="false">
+                  <div class="oh"><b>B</b><span>If area decrease</span></div>
+                  <p class="oq">Point here</p>
+                  <div class="ob"><ol class="chain grp"><li style="--k:1"><b>1</b><span>Enter updated super area &amp; carpet area</span></li><li style="--k:2"><b>2</b><span>System determines: area decrease</span></li><li style="--k:3"><b>3</b><span>All unbilled milestones revised in FIFO manner</span></li><li style="--k:4"><b>4</b><span>Last milestone cut down up to capping</span></li><li style="--k:5"><b>5</b><span>If excess amount exists</span><em>Credit note posted on billed milestones in LIFO manner</em></li></ol></div>
+                </div>
+              </div>
+            </div>
+            <div class="pff"><button class="pb" type="button" aria-label="Back to details">← Back<span class="bk"> to details</span></button><button class="sw" type="button" data-o="a" aria-label="Show the steps if the area increases"><b>A</b>Area increase →</button><button class="sw" type="button" data-o="b" aria-label="Show the steps if the area decreases"><b>B</b>Area decrease →</button></div>
           </div>
         </div>
       </article>
-      <article class="card">
+      <article class="card hasacc">
         <div class="cv">
           <div class="pd">
-            <div><small>Real estate · 5 of 7</small><h3>Transfer of ownership</h3><p>Moves a booked unit to a new buyer: customer details change, payments received and open dues carry over, and transfer charges are applied.</p></div>
-            <ul><li>New buyer onboarding</li><li>Payments carried over</li><li>Transfer charges</li></ul>
+            <div><small>Real estate · 5 of 8</small><h3>Change in Applicant</h3><p>Handles every change to the applicants on a booked unit: ownership moved to a new main applicant with the funds carried across, or co-applicants added, removed or substituted, with the benefit criteria revised or confirmed each time.</p></div>
+            <ul><li>Transfer of ownership</li><li>Co-applicant addition, deletion, substitution</li><li>Benefit criteria revised or confirmed</li></ul>
           </div>
-          <button class="po" type="button" aria-label="Show the solution overview for Transfer of ownership"><span>Solution overview</span><span class="arr" aria-hidden="true">→</span></button>
-          <div class="pf">
-            <div class="pfh"><small>Solution overview</small><h4>Transfer of ownership</h4></div>
-            <ol class="chain"><li style="--k:0"><b>1</b><span>Transfer requested</span></li><li style="--k:1"><b>2</b><span>New buyer onboarded</span></li><li style="--k:2"><b>3</b><span>Payments received carried over</span></li><li style="--k:3"><b>4</b><span>Open dues moved to the new buyer</span></li><li style="--k:4"><b>5</b><span>Transfer charges billed</span></li></ol>
-            <button class="pb" type="button">← Back to details</button>
+          <button class="po" type="button" aria-label="Show the solution overview for Change in Applicant"><span>Solution overview</span><span class="arr" aria-hidden="true">→</span></button>
+          <div class="pf hasacc">
+            <div class="pfh"><small>Solution overview</small><h4>Change in Applicant</h4></div>
+            <div class="acc four">
+              <div class="opt" data-o="a" tabindex="0" role="button" aria-expanded="false">
+                <div class="oh"><b>A</b><span>Transfer of ownership</span></div>
+                <p class="oq">Point here to see the steps</p>
+                <div class="ob"><ol class="chain grp"><li style="--k:1"><b>1</b><span>Identification of active booking</span></li><li style="--k:2"><b>2</b><span>Refer new main applicant</span></li><li style="--k:3"><b>3</b><span>Reason of transfer</span></li><li style="--k:4"><b>4</b><span>Funds transfer from old to new</span></li></ol></div>
+              </div>
+              <div class="opt" data-o="b" tabindex="0" role="button" aria-expanded="false">
+                <div class="oh"><b>B</b><span>Co-applicant addition</span></div>
+                <p class="oq">Point here to see the steps</p>
+                <div class="ob"><ol class="chain grp"><li style="--k:1"><b>1</b><span>Identification of active booking</span></li><li style="--k:2"><b>2</b><span>Tag new co-applicants</span></li><li style="--k:3"><b>3</b><span>Revision in benefit criteria</span></li></ol></div>
+              </div>
+              <div class="opt" data-o="c" tabindex="0" role="button" aria-expanded="false">
+                <div class="oh"><b>C</b><span>Co-applicant deletion</span></div>
+                <p class="oq">Point here to see the steps</p>
+                <div class="ob"><ol class="chain grp"><li style="--k:1"><b>1</b><span>Identification of active booking</span></li><li style="--k:2"><b>2</b><span>Un-tag existing co-applicants</span></li><li style="--k:3"><b>3</b><span>Revision in benefit criteria</span></li></ol></div>
+              </div>
+              <div class="opt" data-o="d" tabindex="0" role="button" aria-expanded="false">
+                <div class="oh"><b>D</b><span>Co-applicant substitution</span></div>
+                <p class="oq">Point here to see the steps</p>
+                <div class="ob"><ol class="chain grp"><li style="--k:1"><b>1</b><span>Identification of active booking</span></li><li style="--k:2"><b>2</b><span>Substitution in existing co-applicants</span></li><li style="--k:3"><b>3</b><span>Confirmation in benefit criteria</span></li></ol></div>
+              </div>
+            </div>
+            <div class="pff"><button class="pb" type="button" aria-label="Back to details">← Back<span class="bk"> to details</span></button><button class="sw" type="button" data-o="a" aria-label="Show transfer of ownership"><b>A</b>Transfer of ownership →</button><button class="sw" type="button" data-o="b" aria-label="Show co-applicant addition"><b>B</b>Co-applicant addition →</button><button class="sw" type="button" data-o="c" aria-label="Show co-applicant deletion"><b>C</b>Co-applicant deletion →</button><button class="sw" type="button" data-o="d" aria-label="Show co-applicant substitution"><b>D</b>Co-applicant substitution →</button></div>
           </div>
         </div>
       </article>
-      <article class="card">
+      <article class="card hasacc">
         <div class="cv">
           <div class="pd">
-            <div><small>Real estate · 6 of 7</small><h3>Unit cancellation</h3><p>Cancels a booking end to end: deductions as per the agreement terms, the refund amount, reversal of open billing, and the unit released back to inventory.</p></div>
-            <ul><li>Deductions per terms</li><li>Refund calculation</li><li>Unit back to inventory</li></ul>
+            <div><small>Real estate · 6 of 8</small><h3>Unit cancellation</h3><p>Cancels against the customer, returning the EOI payment, or against the booking: demand and open advance identified, GST reversed, the forfeit amount worked out and GST loss marked before approval and posting.</p></div>
+            <ul><li>Against customer or against booking</li><li>Forfeit: criteria, brokerage, interest, gifts</li><li>GST reversal, GST loss and capping</li></ul>
           </div>
           <button class="po" type="button" aria-label="Show the solution overview for Unit cancellation"><span>Solution overview</span><span class="arr" aria-hidden="true">→</span></button>
-          <div class="pf">
+          <div class="pf hasacc">
             <div class="pfh"><small>Solution overview</small><h4>Unit cancellation</h4></div>
-            <ol class="chain"><li style="--k:0"><b>1</b><span>Cancellation requested</span></li><li style="--k:1"><b>2</b><span>Deductions as per the agreement</span></li><li style="--k:2"><b>3</b><span>Refund amount worked out</span></li><li style="--k:3"><b>4</b><span>Open billing reversed</span></li><li style="--k:4"><b>5</b><span>Unit back in inventory</span></li></ol>
+            <div class="acc">
+              <div class="opt" data-o="a" tabindex="0" role="button" aria-expanded="false">
+                <div class="oh"><b>A</b><span>Cancellation against customer</span></div>
+                <p class="oq">Point here to see the steps</p>
+                <div class="ob"><ol class="chain grp"><li style="--k:0"><b>1</b><span title="EOI: expression of interest">EOI payment returned to the customer</span></li></ol></div>
+              </div>
+              <div class="opt" data-o="b" tabindex="0" role="button" aria-expanded="false">
+                <div class="oh"><b>B</b><span>Cancellation against booking</span></div>
+                <p class="oq">Point here to see the steps</p>
+                <div class="ob"><ol class="chain grp three"><li style="--k:1"><b>1</b><span>Identifying the booking</span></li><li style="--k:2"><b>2</b><span>Total demand raised and open advance</span></li><li style="--k:3"><b>3</b><span>Reversal of GST</span></li><li style="--k:4"><b>4</b><span>Forfeit amount (all optional)</span><em>Cancellation criteria</em><em>Brokerage paid</em><em>Interest till date</em><em>Gift amount</em><em>Other amount</em></li><li style="--k:5"><b>5</b><span>GST loss marked, excess value capped</span></li><li style="--k:6"><b>6</b><span>Submit, save and approve, then posting starts</span></li></ol></div>
+              </div>
+            </div>
+            <div class="pff"><button class="pb" type="button" aria-label="Back to details">← Back<span class="bk"> to details</span></button><button class="sw" type="button" data-o="a" aria-label="Show cancellation against customer"><b>A</b>Against customer →</button><button class="sw" type="button" data-o="b" aria-label="Show cancellation against booking"><b>B</b>Against booking →</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cv">
+          <div class="pd">
+            <div><small>Construction · 7 of 8</small><h3>Construction Billing</h3><p>One billing solution that follows how each construction contract is set up: the project delivery model, the pricing model, how bills are raised, and the adjustments every bill carries.</p></div>
+            <ul><li>EPC and HAM projects</li><li>Running account and milestone billing</li><li>Advance, retention, escalation and variations</li></ul>
+          </div>
+          <button class="po" type="button" aria-label="Show the solution overview for Construction Billing"><span>Solution overview</span><span class="arr" aria-hidden="true">→</span></button>
+          <div class="pf">
+            <div class="pfh"><small>Solution overview</small><h4>Construction Billing</h4></div>
+            <ol class="chain grp"><li style="--k:0"><b>1</b><span>Project delivery model</span><em title="Engineering, Procurement and Construction">EPC</em><em title="Hybrid Annuity Model">HAM</em></li><li style="--k:1"><b>2</b><span>Pricing model</span><em>Lump sum</em><em>Cost plus</em></li><li style="--k:2"><b>3</b><span>Invoicing mechanism</span><em>Running account</em><em>Milestone / stage billing</em></li><li style="--k:3"><b>4</b><span>Billing adjustments</span><em>Mobilization advance</em><em>Retention money</em><em>Price escalation</em><em>Variations</em></li></ol>
             <button class="pb" type="button">← Back to details</button>
           </div>
         </div>
@@ -380,19 +583,19 @@ nav .links a.act::after{transform:scaleX(1)}
       <article class="card air dk">
         <div class="cv">
           <div class="pd">
-            <div><small>Airport ground handling · 7 of 7</small><h3>Flight Handling Report (FHR) module</h3><p>Captures the ground-handling services given to each flight (airline, flight, services and quantities) as a structured record that becomes the basis for billing airlines.</p></div>
-            <ul><li>Flight-wise service capture</li><li>Airline-wise records</li><li>Basis for billing</li></ul>
+            <div><small>Airport ground handling · 8 of 8</small><h3>Flight Handling Report</h3><p>From the airport and airline agreements to an FHR for every flight, periodic billing of scheduled flights and the settlement with AAI, with any excess paid to AAI claimed back.</p></div>
+            <ul><li>Agreement-based pricing by MTOW and aircraft code</li><li>Captain e-sign, approval and airline billing</li><li>AAI annexure and excess recovery</li></ul>
           </div>
-          <button class="po" type="button" aria-label="Show the solution overview for Flight Handling Report (FHR) module"><span>Solution overview</span><span class="arr" aria-hidden="true">→</span></button>
+          <button class="po" type="button" aria-label="Show the solution overview for Flight Handling Report"><span>Solution overview</span><span class="arr" aria-hidden="true">→</span></button>
           <div class="pf">
-            <div class="pfh"><small>Solution overview</small><h4>Flight Handling Report (FHR) module</h4></div>
-            <ol class="chain"><li style="--k:0"><b>1</b><span>Flight handled at the airport</span></li><li style="--k:1"><b>2</b><span>Services captured for the flight</span></li><li style="--k:2"><b>3</b><span>Airline-wise record built</span></li><li style="--k:3"><b>4</b><span>Record checked</span></li><li style="--k:4"><b>5</b><span>Airline billed</span></li></ol>
+            <div class="pfh"><small>Solution overview</small><h4>Flight Handling Report</h4></div>
+            <ol class="chain grp two"><li style="--k:0"><b>1</b><span>Agreements</span><em title="AERA: Airports Economic Regulatory Authority of India. MTOW: maximum take-off weight">Airport agreement: AERA rates by MTOW and aircraft code</em><em>Airline agreement: as agreed with the airline</em></li><li style="--k:1"><b>2</b><span>Creation of FHR</span><em>Operating date</em><em title="MTOW: maximum take-off weight">Aircraft registration: model, code and MTOW</em><em>Arrival and departure details</em><em>Handling type and additional services</em><em>System pricing automation</em><em>Captain e-sign</em><em>Save, approve and bill the airline</em></li><li style="--k:2"><b>3</b><span>Periodic billing of scheduled flights</span></li><li style="--k:3"><b>4</b><span>AAI payment annexure</span></li><li style="--k:4"><b>5</b><span>Retrieving excess amount from AAI</span></li></ol>
             <button class="pb" type="button">← Back to details</button>
           </div>
         </div>
       </article>
     </div>
-    <div class="dnav"><button class="ar" id="dp" type="button" aria-label="Previous solution">←</button><span id="dcount" aria-live="polite">1 of 7</span><button class="ar" id="dn" type="button" aria-label="Next solution">→</button></div>
+    <div class="dnav"><button class="ar" id="dp" type="button" aria-label="Previous solution">←</button><span id="dcount" aria-live="polite">1 of 8</span><button class="ar" id="dn" type="button" aria-label="Next solution">→</button></div>
     <p class="hint"><span class="m">Scroll with the cursor on the cards to flip through them, and point at Solution overview to see how each one works. Move the cursor off the cards to scroll the page.</span><span class="t">Swipe sideways on the cards to flip through them, and tap Solution overview to see how each one works.</span></p>
   </div>
 </section>
@@ -473,7 +676,7 @@ nav .links a.act::after{transform:scaleX(1)}
             <h3>Real estate</h3>
             <p>SAP SD for developers from first booking to possession, built around how property is actually sold.</p>
             <div class="st"><div><b>4</b><i>real-estate companies implemented</i></div><div><b>250+</b><i>projects managed</i></div><div><b>6</b><i>custom solutions built</i></div></div>
-            <ul class="bl"><li>Salesforce bookings flowing into SAP sales orders and payment plans</li><li>Brokerage for channel partners and assured returns to buyers</li><li>Area change, transfer of ownership and unit cancellation</li></ul>
+            <ul class="bl"><li>Salesforce bookings flowing into SAP sales orders and payment plans</li><li>Brokerage for channel partners and assured returns to buyers</li><li>Area change, change in applicant and unit cancellation</li></ul>
             <a class="go" href="#solutions">See the real-estate solutions →</a>
           </div>
         </article>
@@ -497,7 +700,7 @@ nav .links a.act::after{transform:scaleX(1)}
             <p>RA (running account) billing for contractors on tendered work, where the client certifies every bill before it is paid.</p>
             <div class="st"><div><b>2 stages</b><i>submitted, then certified</i></div><div><b>Advance</b><i>recovered bill by bill</i></div><div><b>Retention</b><i>released in the final bill</i></div></div>
             <ul class="bl"><li>Submitted RA bill and payment abstract raised as work is done</li><li>Client, mostly government, certifies or revises; the certified RA bill is invoiced</li><li>Mobilisation advance recovered over the first RA bills or as a set %</li><li>Retention held on each bill and recovered in the final RA bill</li><li>Running record of work done and payment received, lot by lot</li></ul>
-            <a class="go" href="#contact">Ask me about RA billing →</a>
+            <a class="go" href="#solutions">See the construction billing solution →</a>
           </div>
         </article>
         <article class="cf" data-i="2" tabindex="-1">
@@ -641,6 +844,8 @@ footer a{text-decoration:none}
 {
   const d = document.documentElement;
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ptrX = -1, ptrY = -1;
+  addEventListener('pointermove', e => { ptrX = e.clientX; ptrY = e.clientY; }, { passive: true });
   const anim = d.classList.contains('js');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
@@ -789,14 +994,22 @@ footer a{text-decoration:none}
   };
   /* while the cursor is on the cards (and the block is fully on screen) the wheel belongs to the cards only;
      at the first or last card it just bumps, and the page moves again once the cursor leaves the cards */
-  const wheelOn = (el, c, per) => {
+  /* the wheel flips cards only while the pointer is on a card; anywhere else it scrolls the page */
+  const wheelOn = (el, c, per, hit) => {
     const sec = el.closest('section'), hint = sec ? sec.querySelector('.hint') : null;
+    let held = 0;
     el.addEventListener('pointerleave', () => { if (hint) hint.classList.remove('lock'); });
     el.addEventListener('wheel', e => {
       if (e.ctrlKey) return;
       const m = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
       const dx = e.deltaX * m, dy = e.deltaY * m, dd = Math.abs(dx) > Math.abs(dy) ? dx : dy;
-      if (!dd || !onScreen(el)) return;
+      if (!dd) return;
+      if (hit) {
+        /* a scroll that began on a card stays with the cards while they move under the pointer */
+        const now = performance.now(), on = typeof hit === 'function' ? hit(e) : (e.target.closest && e.target.closest(hit));
+        if (!on && !(now - held < 350 && el.contains(e.target))) { if (hint) hint.classList.remove('lock'); return; }
+        held = now;
+      } else if (!onScreen(el)) return;
       e.preventDefault();
       if (hint) hint.classList.add('lock');
       let t = c.t + dd / per;
@@ -832,22 +1045,61 @@ footer a{text-decoration:none}
 
   /* solutions: stacking deck */
   const deckEl = $('#deck'), cards = $$('.card'), dcount = $('#dcount');
-  const measureDeck = () => {
-    if (!deckEl) return;
-    let h = 0;
-    cards.forEach(c => {
-      c.style.height = 'auto';
-      h = Math.max(h, c.offsetHeight);
-      const pf = c.querySelector('.pf'), pd = c.querySelector('.pd'), po = c.querySelector('.po');
-      if (pf && pd) {
-        pf.style.position = 'static'; pf.style.clipPath = 'none'; pd.style.display = 'none'; if (po) po.style.display = 'none';
-        h = Math.max(h, c.offsetHeight);
-        pf.style.position = ''; pf.style.clipPath = ''; pd.style.display = ''; if (po) po.style.display = '';
-      }
-      c.style.height = '';
-    });
+  /* every card keeps the usual height; a card whose overview needs more room grows only while that overview is open */
+  let baseH = 0;
+  const ovH = new Map();
+  /* natural height of an open card, measured on a hidden copy so the real card's wipe and fade animations are never disturbed */
+  const natH = c => {
+    const k = c.cloneNode(true);
+    k.setAttribute('aria-hidden', 'true'); k.removeAttribute('id');
+    k.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    k.style.cssText = 'position:absolute;left:0;top:0;width:' + c.offsetWidth + 'px;height:auto;transform:none;transition:none;visibility:hidden;pointer-events:none;z-index:-1';
+    const pf = k.querySelector('.pf'), pd = k.querySelector('.pd'), po = k.querySelector('.po');
+    if (pf) { pf.style.position = 'static'; pf.style.transition = 'none'; }
+    if (pd) pd.style.display = 'none'; if (po) po.style.display = 'none';
+    (c.parentNode || document.body).appendChild(k);
+    const h = k.offsetHeight;
+    k.remove();
+    return h;
+  };
+  const setDeckH = () => {
+    if (!deckEl || !baseH) return;
+    const open = cards.find(c => c.classList.contains('ov'));
+    const h = open ? Math.max(baseH, open.classList.contains('hasacc') ? natH(open) : (ovH.get(open) || 0)) : baseH;
     deckEl.style.setProperty('--ch', Math.ceil(h) + 'px');
   };
+  const measureDeck = () => {
+    if (!deckEl) return;
+    let hd = 0;
+    const hfs = [], hf0 = new Map();
+    cards.forEach(c => {
+      c.style.height = 'auto';
+      hd = Math.max(hd, c.offsetHeight);
+      const pf = c.querySelector('.pf'), pd = c.querySelector('.pd'), po = c.querySelector('.po');
+      let hf = 0;
+      if (pf && pd) {
+        pf.style.position = 'static'; pf.style.clipPath = 'none'; pd.style.display = 'none'; if (po) po.style.display = 'none';
+        const acc = pf.querySelector('.acc'), ccls = c.className, real = c.classList.contains('hasacc');
+        if (real) { c.style.transition = 'none'; c.classList.add('ov'); }
+        hf = c.offsetHeight;
+        if (real) hf0.set(c, hf);
+        if (acc) {
+          const was = [acc.className, ...[...acc.children].map(o => o.className)];
+          acc.classList.add('pick');
+          const pcls = pf.className;
+          [...acc.children].forEach(o => { [...acc.children].forEach(x => x.classList.toggle('on', x === o)); pf.className = pcls + ' picked-' + o.dataset.o; hf = Math.max(hf, c.offsetHeight); });
+          acc.className = was[0]; [...acc.children].forEach((o, k) => { o.className = was[k + 1]; }); pf.className = pcls;
+        }
+        if (real) { c.className = ccls; void c.offsetHeight; c.style.transition = ''; }
+        pf.style.position = ''; pf.style.clipPath = ''; pd.style.display = ''; if (po) po.style.display = '';
+      }
+      ovH.set(c, hf); hfs.push(c.classList.contains('hasacc') ? (hf0.get(c) || hf) : hf);
+      c.style.height = '';
+    });
+    baseH = Math.max(hd, ...hfs.filter(h => h <= hd * 1.25));
+    setDeckH();
+  };
+  if (deckEl) { const deckObs = new MutationObserver(setDeckH); deckObs.observe(deckEl, { subtree: true, attributes: true, attributeFilter: ['class'] }); }
   const wideHover = matchMedia('(min-width: 861px) and (hover: hover)');
   let deckHover = false, dAct = -1;
   const syncSplit = () => cards.forEach((c, j) => {
@@ -855,7 +1107,7 @@ footer a{text-decoration:none}
     if (j !== dAct) c.classList.remove('ov');
   });
   const placeDeck = q => {
-    const H = deckEl.offsetHeight + 40;
+    const H = Math.max(deckEl.offsetHeight, baseH, ...ovH.values()) + 40;
     cards.forEach((c, j) => {
       let y, sc = 1, dim = 0;
       if (j <= q) { const dd = Math.min(q - j, 4); y = -dd * 16; sc = 1 - dd * 0.04; dim = Math.min(0.6, (q - j) * 0.2); }
@@ -872,6 +1124,178 @@ footer a{text-decoration:none}
     deckEl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { deckHover = true; syncSplit(); } });
     deckEl.addEventListener('pointerleave', () => { deckHover = false; cards.forEach(c => c.classList.remove('sp', 'ov')); });
   }
+  /* overviews with two options: point at one (or tap it) to open its steps */
+  $$('.acc').forEach(acc => {
+    const opts = [...acc.children];
+    let swHold = null, swLock = 0, armed = false, ox = -1, oy = -1;
+    const pf = acc.closest('.pf');
+    const sws = pf ? [...pf.querySelectorAll('.sw')] : [];
+    let cur = null, turn = 0;
+    const apply = o => {
+      cur = o;
+      acc.classList.add('pick');
+      opts.forEach(x => { x.classList.toggle('on', x === o); x.setAttribute('aria-expanded', x === o ? 'true' : 'false'); });
+      if (pf) { pf.classList.remove(...opts.map(x => 'picked-' + x.dataset.o)); pf.classList.add('picked-' + o.dataset.o); }
+      setTimeout(setDeckH, 600);
+    };
+    /* motion: the chosen header travels from where it was pointed at; the other option shrinks into the button beside Back */
+    const EASE = 'cubic-bezier(.2,.7,.2,1)';
+    const scl = () => { const r = pf.getBoundingClientRect(); return r.width / (pf.offsetWidth || 1) || 1; };
+    const flyFrom = (el, r, dur, delay, op) => {
+      if (!el || !r) return;
+      const n = el.getBoundingClientRect(), k = scl();
+      const dx = (r.left - n.left) / k, dy = (r.top - n.top) / k;
+      el.animate([{ transform: `translate(${dx}px,${dy}px)`, opacity: op }, { transform: 'none', opacity: 1 }], { duration: dur, delay, easing: EASE, fill: 'backwards' });
+    };
+    const ghost = (from, to, dur) => {
+      if (!from || !to) return;
+      const pr = pf.getBoundingClientRect(), k = scl();
+      const box = r => ({ left: (r.left - pr.left) / k + 'px', top: (r.top - pr.top) / k + 'px', width: r.width / k + 'px', height: r.height / k + 'px' });
+      const g = document.createElement('div');
+      g.className = 'acc-ghost'; g.setAttribute('aria-hidden', 'true');
+      Object.assign(g.style, box(from));
+      pf.appendChild(g);
+      const a = g.animate([{ ...box(from), borderRadius: '18px', opacity: 1 }, { ...box(to), borderRadius: '999px', opacity: 0 }], { duration: dur, easing: EASE, fill: 'forwards' });
+      a.onfinish = a.oncancel = () => g.remove();
+    };
+    const swFor = o => sws.find(b => b.dataset.o === o.dataset.o);
+    /* after a change, the button that ends up under the pointer waits until the pointer leaves it, so nothing flips on its own */
+    const settle = ms => {
+      const under = () => { const el = document.elementFromPoint(ptrX, ptrY); return el ? sws.find(x => x.contains(el)) || null : null; };
+      swHold = under(); swLock = performance.now() + ms;
+      setTimeout(() => { const u = under(); if (u) swHold = u; }, ms + 20);
+    };
+    const shown = () => sws.filter(b => b.offsetParent).map(b => [b, b.getBoundingClientRect()]);
+    const headBox = oh => { const a = oh.firstElementChild.getBoundingClientRect(), z = oh.lastElementChild.getBoundingClientRect(), r = oh.getBoundingClientRect(); return { left: a.left - 8, top: r.top - 6, width: z.right - a.left + 26, height: r.height + 12 }; };
+    const pick = o => {
+      if (o === cur && acc.classList.contains('pick')) return;
+      const t = ++turn;
+      if (rm || !pf || !Element.prototype.animate) { apply(o); return; }
+      const prev = acc.classList.contains('pick') ? cur : null;
+      if (!prev) {
+        const rHead = o.querySelector('.oh').getBoundingClientRect();
+        const others = opts.filter(x => x !== o).map(x => [x, x.getBoundingClientRect(), x.querySelector('.oh').getBoundingClientRect()]);
+        apply(o); settle(600);
+        flyFrom(o.querySelector('.oh'), rHead, 560, 0, 1);
+        others.forEach(([x, r, rh], i) => { const sw = swFor(x); if (sw) { ghost(r, sw.getBoundingClientRect(), 560); flyFrom(sw, rh, 560, i * 40, 0); } });
+        return;
+      }
+      const oldHead = prev.querySelector('.oh'), oldBody = prev.querySelector('.ob'), btn = swFor(o);
+      const rOldHead = oldHead.getBoundingClientRect(), hbOld = headBox(oldHead), rBtn = btn ? btn.getBoundingClientRect() : null;
+      const outs = [
+        oldBody.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-28px)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }),
+        oldHead.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' })
+      ];
+      if (btn) outs.push(btn.animate([{ transform: 'none' }, { transform: 'scale(.94)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }));
+      setTimeout(() => {
+        outs.forEach(a => a.cancel());
+        if (t !== turn) return;
+        const before = shown();
+        apply(o); settle(600);
+        flyFrom(o.querySelector('.oh'), rBtn, 540, 0, .5);
+        before.forEach(([b, r]) => { if (b.offsetParent) flyFrom(b, r, 420, 0, 1); });
+        const sw = swFor(prev);
+        if (sw) { ghost(hbOld, sw.getBoundingClientRect(), 540); flyFrom(sw, rOldHead, 540, 0, 0); }
+      }, 200);
+    };
+    const reset = () => {
+      turn++; cur = null;
+      acc.classList.remove('pick');
+      opts.forEach(x => { x.classList.remove('on'); x.setAttribute('aria-expanded', 'false'); });
+      if (pf) pf.classList.remove(...opts.map(x => 'picked-' + x.dataset.o));
+    };
+    sws.forEach(b => {
+      const go = () => { const o = opts.find(x => x.dataset.o === b.dataset.o); if (!o) return; swHold = b; pick(o); };
+      b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && b !== swHold && performance.now() > swLock) { clearTimeout(b._t); b._t = setTimeout(go, 130); } });
+      b.addEventListener('pointerleave', () => { clearTimeout(b._t); if (b === swHold) swHold = null; });
+      b.addEventListener('click', () => { if (deckEl && deckEl.moved > 6) return; go(); });
+    });
+    opts.forEach(o => {
+      /* an option opens only once the pointer has really moved after the overview opened, and rests on it */
+      o.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' || (o === cur && acc.classList.contains('pick'))) return;
+        if (!armed) { if (Math.hypot(e.clientX - ox, e.clientY - oy) < 8) return; armed = true; }
+        if (!o._t) o._t = setTimeout(() => { o._t = 0; if (card && card.classList.contains('ov')) pick(o); }, 150);
+      });
+      o.addEventListener('pointerleave', () => { clearTimeout(o._t); o._t = 0; });
+      o.addEventListener('click', () => { if (deckEl && deckEl.moved > 6) return; pick(o); });
+      o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(o); } });
+    });
+    const card = acc.closest('.card');
+    if (card) {
+      let wasOpen = false;
+      const accObs = new MutationObserver(() => {
+        const open = card.classList.contains('ov');
+        if (open && !wasOpen) { armed = false; ox = ptrX; oy = ptrY; }
+        if (!open) { reset(); opts.forEach(x => { clearTimeout(x._t); x._t = 0; }); }
+        wasOpen = open;
+      });
+      accObs.observe(card, { attributes: true, attributeFilter: ['class'] });
+    }
+  });
+
+  /* integration walkthrough: Next builds the flow one step at a time */
+  const IGA = t => '<abbr title="' + ({ TLP: 'Time-linked payment plan', CLP: 'Construction-linked payment plan', BRS: 'Bank reconciliation statement' })[t] + '">' + t + '</abbr>';
+  const IGS = [
+    { ph: 0, t: 'Project launch', sap: 'Project launched', f: [['s', 'Unit inventory (create and change)'], ['s', 'Milestones (' + IGA('TLP') + ' and ' + IGA('CLP') + ')'], ['s', 'Discount charges']] },
+    { ph: 0, t: 'Pre-sales ready to initiate booking', ps: 'Ready to book', f: [] },
+    { ph: 1, t: 'Customer approaches', ps: 'Customer approaches', f: [] },
+    { ph: 1, t: 'Advance recording', ps: 'Advance recorded', f: [['p', 'Customer (create and change)'], ['p', 'Record of advance']] },
+    { ph: 1, t: 'In SAP, a draft is created for the advance', sap: 'Draft created', f: [] },
+    { ph: 1, t: 'Finance approves or rejects, subject to ' + IGA('BRS'), sap: 'Finance review', f: [['s', 'Payment status']] },
+    { ph: 2, t: 'Booking initiation', ps: 'Booking initiated', f: [['p', 'Booking creation']] },
+    { ph: 2, t: 'In SAP, a draft is created for the booking', sap: 'Draft created', f: [] },
+    { ph: 2, t: 'Finance approves', sap: 'Finance approves', f: [['s', 'Booking status']] },
+    { ph: 2, t: 'Booking created', sap: 'Ownership is with SAP', f: [['x', 'Synced in both systems']] },
+    { ph: 3, t: IGA('TLP') + ' or ' + IGA('CLP') + ' milestone reached', sap: 'Milestone reached', f: [['s', 'Demand generation'], ['s', 'Payment receipt'], ['s', IGA('BRS') + ' record']] },
+    { ph: 4, t: 'Unit cancellation', ps: 'Request from pre-sales / customer defaulter', f: [['s', 'Booking status'], ['s', 'Unit status']] },
+    { ph: 4, t: 'Transfer of ownership', ps: 'Request from pre-sales', f: [['s', 'Booking status']] },
+    { ph: 4, t: 'Area change', sap: 'Request from SAP', f: [['s', 'Booking details'], ['s', 'Unit area']] },
+    { ph: 4, t: 'Payment plan change', ps: 'Request from pre-sales', f: [['s', 'Booking details']] }
+  ];
+  const IGP = ['Project launch', 'Advance', 'Booking', 'Collections', 'Post-sales activities'];
+  $$('.pf.ig').forEach(pf => {
+    const card = pf.closest('.card'), lane = pf.querySelector('.lane'), cnt = pf.querySelector('.igc');
+    const sp = pf.querySelector('.sys.ps'), ss = pf.querySelector('.sys.sap');
+    const dts = [...pf.querySelectorAll('.dt')], bar = pf.querySelector('.igbar i'), phs = [...pf.querySelectorAll('.igph span')];
+    const prev = pf.querySelector('.igb.prev'), next = pf.querySelector('.igb.next');
+    const n = IGS.length;
+    let i = 0;
+    const note = (box, txt) => { const el = box.querySelector('.sn'); const v = txt || ''; if (el.innerHTML !== v) { el.innerHTML = v; el.classList.remove('fresh'); void el.offsetWidth; if (v) el.classList.add('fresh'); } };
+    const render = dir => {
+      const st = IGS[i];
+      lane.style.setProperty('--dx', (dir < 0 ? -24 : 24) + 'px');
+      const rows = st.f.map((f, k) => '<li class="fr ' + (f[0] === 's' ? 'to-ps' : f[0] === 'p' ? 'to-sap' : 'sync') + '" style="--r:' + k + '"><span>' + f[1] + '</span><i class="pk"></i>' + (f[0] === 'x' ? '<i class="pk pk2"></i><i class="ahl"></i>' : '') + '</li>').join('');
+      const where = st.ps && !st.sap ? '← Happens in pre-sales' : st.sap && !st.ps ? 'Happens in SAP →' : '';
+      lane.innerHTML = '<small class="igph2">' + IGP[st.ph] + '</small><p class="igs"><i>' + (i + 1) + '</i>' + st.t + '</p>' + (rows ? '<ul class="fl">' + rows + '</ul>' : '<p class="ign">' + where + '</p>');
+      const src = new Set(st.f.map(f => f[0] === 's' ? 'sap' : f[0] === 'p' ? 'ps' : 'both'));
+      sp.classList.toggle('on', !!st.ps || src.has('ps') || src.has('both'));
+      ss.classList.toggle('on', !!st.sap || src.has('sap') || src.has('both'));
+      sp.classList.toggle('rx', src.has('sap')); ss.classList.toggle('rx', src.has('ps'));
+      note(sp, st.ps); note(ss, st.sap);
+      cnt.textContent = 'Step ' + (i + 1) + ' of ' + n;
+      dts.forEach((d, k) => { d.classList.toggle('done', k < i); d.classList.toggle('now', k === i); d.title = (k + 1) + ' · ' + IGS[k].t.replace(/<[^>]+>/g, ''); });
+      if (dts[i]) dts[i].setAttribute('aria-current', 'step');
+      dts.forEach((d, k) => { if (k !== i) d.removeAttribute('aria-current'); });
+      phs.forEach((p, k) => p.classList.toggle('on', k === st.ph));
+      bar.style.transform = 'scaleX(' + (i / (n - 1)) + ')';
+      prev.disabled = i === 0;
+      next.textContent = i === n - 1 ? 'Start again ↺' : 'Next ›';
+    };
+    const go = k => { if (deckEl && deckEl.moved > 6) return; const d = k >= i ? 1 : -1; i = (k + n) % n; render(d); };
+    next.addEventListener('click', () => go(i === n - 1 ? 0 : i + 1));
+    prev.addEventListener('click', () => go(Math.max(0, i - 1)));
+    dts.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    render(1);
+    if (card) {
+      let was = false;
+      new MutationObserver(() => {
+        const open = card.classList.contains('ov');
+        if (open && !was) { i = 0; render(1); }
+        was = open;
+      }).observe(card, { attributes: true, attributeFilter: ['class'] });
+    }
+  });
   cards.forEach(c => {
     const po = c.querySelector('.po'), pb = c.querySelector('.pb');
     if (po) {
@@ -886,7 +1310,7 @@ footer a{text-decoration:none}
     measureDeck(); placeDeck(0);
     if (document.fonts) document.fonts.ready.then(() => { measureDeck(); placeDeck(dk.q); });
     addEventListener('resize', () => { measureDeck(); placeDeck(dk.q); });
-    wheelOn(deckEl, dk, 320);
+    wheelOn(deckEl, dk, 320, '.card');
     dragOn(deckEl, dk, () => deckEl.offsetWidth * 0.5);
     keysOn(deckEl, dk);
     const dp = $('#dp'), dn = $('#dn');
@@ -932,7 +1356,14 @@ footer a{text-decoration:none}
     measureCF(); placeCF(0);
     if (document.fonts) document.fonts.ready.then(() => { measureCF(); placeCF(cf.q); });
     addEventListener('resize', () => { measureCF(); placeCF(cf.q); });
-    wheelOn(cfw, cf, 260);
+    /* the cards are turned in 3D, so 'on the cards' means inside the area the carousel covers on screen; the empty sides scroll the page */
+    const cfrEl = $('#cfr');
+    const onCF = e => {
+      let l = Infinity, r = -Infinity, t = Infinity, b = -Infinity;
+      [cfrEl, ...cfs].forEach(c => { if (!c) return; const q = c.getBoundingClientRect(); l = Math.min(l, q.left); r = Math.max(r, q.right); t = Math.min(t, q.top); b = Math.max(b, q.bottom); });
+      return e.clientX >= l && e.clientX <= r && e.clientY >= t && e.clientY <= b;
+    };
+    wheelOn(cfw, cf, 260, onCF);
     dragOn(cfw, cf, () => cfs[0].offsetWidth * 0.55);
     keysOn(cfw, cf);
     cfs.forEach((c, j) => c.addEventListener('click', e => { if (cfw.moved > 6) { e.preventDefault(); return; } if (j !== act) { e.preventDefault(); cf.go(j); } }));
