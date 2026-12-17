@@ -74,7 +74,7 @@ nav .links a.act::after{transform:scaleX(1)}
 <div id="bar"></div>
 <nav class="dk">
   <a class="logo" href="#top"><b>KJ</b>Karan Jha</a>
-  <div class="links"><a href="#about">About</a><a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#approach">Approach</a></div>
+  <div class="links"><a href="#about">About</a><a href="#solutions">Solutions</a><a href="#industries">Industries</a></div>
   <a class="btn" href="#contact">Get in touch</a>
 </nav>
 
@@ -199,16 +199,31 @@ nav .links a.act::after{transform:scaleX(1)}
 <style>
 #solutions{background:var(--bg2);border-block:1px solid var(--line)}
 .flowt{margin-top:44px;font-weight:600;color:var(--ink)}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0 52px}
-.flow div{position:relative;padding:28px 18px 0 0;border-top:2px solid #C9D6E6}
-.flow div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--soft);transition:transform .5s cubic-bezier(.3,1.7,.5,1);transition-delay:calc(var(--d) + .3s);z-index:1}
-.flow div::after{content:"";position:absolute;top:-2px;left:0;right:0;height:2px;background:var(--acc);transform-origin:left;transition:transform .7s linear;transition-delay:var(--d)}
-.flow b,.flow span{transition:opacity .6s,transform .6s;transition-delay:calc(var(--d) + .35s)}
-.js .flow:not(.in) div::before{transform:scale(0)}
-.js .flow:not(.in) div::after{transform:scaleX(0)}
-.js .flow:not(.in) b,.js .flow:not(.in) span{opacity:0;transform:translateY(14px)}
-.flow b{display:block;font-family:var(--disp);font-size:18px;margin-bottom:10px}
-.flow span{display:inline-block;margin:0 6px 6px 0;padding:4px 11px;border-radius:999px;background:#E3EEFB;color:#0D47A1;font-size:13px;font-weight:600}
+.stairbox{margin:44px 0 108px;padding:26px 26px 24px;border-radius:26px;border:1px solid #E3E9F1;background:rgb(255 255 255/.6);box-shadow:0 1px 2px rgb(11 31 58/.04)}
+.stairbox .flowt{margin-top:0}
+.dghost{position:absolute;left:0;right:0;top:0;z-index:0;height:var(--ch,360px);border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:0 -10px 30px rgb(11 31 58/.08),0 1px 2px rgb(11 31 58/.06);transform-origin:50% 0;transform:translateY(calc(var(--k) * -16px)) scale(calc(1 - var(--k) * .04));pointer-events:none;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.dghost::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#E9EFF6;opacity:min(.6, calc(var(--k) * .2))}
+.stairbox .stair{margin-bottom:0}
+.ind3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.i3{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 18px 10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15.5px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;text-align:left;white-space:nowrap;cursor:pointer;transition:border-color .25s,box-shadow .25s}
+.i3 b{display:grid;place-items:center;flex:none;min-width:38px;height:38px;padding:0 8px;border-radius:11px;background:var(--acc);color:var(--on);font-size:18px;font-weight:800}
+.i3 span{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
+.i3 i{flex:none;color:var(--acc);font-style:normal;font-weight:800;transition:transform .25s}
+.i3:hover{border-color:var(--acc);box-shadow:0 16px 32px -20px rgb(21 101 192/.5)}
+.i3:hover i{transform:translateX(4px)}
+.stair{list-style:none;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end;margin:22px 0 52px;padding:0 0 4px;background:linear-gradient(#C9D6E6,#C9D6E6) left bottom/100% 4px no-repeat}
+.stair li{display:flex;flex-direction:column;gap:6px;min-height:calc(196px + var(--i) * 26px);padding:14px 10px 16px;border-radius:14px 14px 0 0;border:1px solid #C9D6E6;border-bottom:4px solid var(--acc);background:var(--card);clip-path:inset(-30px -30px 0 -30px);transition:clip-path .45s cubic-bezier(.3,.7,.25,1),opacity .2s,background-color .25s,border-color .25s,box-shadow .25s,transform .25s;transition-delay:calc(var(--i) * .32s),calc(var(--i) * .32s),0s,0s,0s,0s}
+.stair li>*{transition:opacity .35s,transform .35s,color .25s;transition-delay:calc(var(--i) * .32s + .3s),calc(var(--i) * .32s + .3s),0s}
+.stair li:hover{background:#DDEEFF;border-color:#8CC4F2;border-bottom-color:var(--acc);transform:translateY(-6px);box-shadow:0 18px 36px -20px rgb(21 101 192/.45)}
+.stair small{color:var(--acc);font-size:12.5px;font-weight:800}
+.stair b{color:var(--ink);font-size:14px;line-height:1.3}
+.stair span{color:var(--mute);font-size:13px;line-height:1.45}
+.stair li:last-child{background:var(--acc);border-color:var(--acc)}
+.stair li:last-child b{color:#FFFFFF}
+.stair li:last-child small,.stair li:last-child span{color:#E3F0FF}
+.stair li:last-child:hover{box-shadow:0 18px 36px -18px rgb(21 101 192/.65)}
+.js .stair:not(.in) li{clip-path:inset(100% 0 0 0);opacity:0}
+.js .stair:not(.in) li>*{opacity:0;transform:translateY(8px)}
 .deck{position:relative;height:var(--ch,360px);margin-top:84px;clip-path:inset(-100px -40px 0 -40px);touch-action:pan-y;border-radius:28px;transition:height .45s cubic-bezier(.2,.7,.2,1)}
 .deck:focus-visible{outline:2px solid var(--acc2);outline-offset:4px}
 .card{position:absolute;left:0;right:0;top:0;height:var(--ch,360px);overflow:hidden;padding:clamp(24px,3.4vw,48px);border-radius:28px;background:radial-gradient(520px circle at var(--x,100%) var(--y,0%),rgb(90 176 240/.14),transparent 62%),var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 -10px 30px rgb(11 31 58/.08),0 1px 2px rgb(11 31 58/.06);transform-origin:50% 0;will-change:transform;transition:height .45s cubic-bezier(.2,.7,.2,1)}
@@ -402,24 +417,40 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 .hint{transition:color .3s}.hint.lock{color:var(--acc)}
 .hint .t{display:none}
 @media (hover:none){.hint .m{display:none}.hint .t{display:inline}}
-@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}}
-@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1199px){.ind3{grid-template-columns:minmax(0,1fr);gap:10px;max-width:520px}}
+@media(max-width:560px){.stairbox{padding:18px 14px 16px;border-radius:20px}.i3{gap:10px;padding-right:14px;font-size:14px}.i3 b{min-width:34px;height:34px;font-size:16px}}
+@media(max-width:359px){.i3{white-space:normal}}
+@media(max-width:1319px){.stair li{padding:12px 8px 14px}.stair b{font-size:13px}.stair span{font-size:12px}}
+@media(max-width:1219px){.stair{grid-template-columns:minmax(0,1fr);align-items:stretch;padding:0;background:none}.stair li{min-height:0;margin-left:calc(var(--i) * min(3%, 18px));flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:2px;padding:10px 14px;border-radius:12px;border-width:1px 1px 1px 4px;border-left-color:var(--acc)}.stair b{font-size:15px}.stair span{flex-basis:100%;font-size:13.5px}.js .stair:not(.in) li{clip-path:inset(0 100% 0 0)}.stair li{clip-path:inset(-30px -30px -30px 0);border-bottom-color:#C9D6E6}.stair li:hover{transform:translateX(6px)}.stair li:not(:last-child):hover{border-bottom-color:#C9D6E6;border-left-color:var(--acc)}}
 </style>
 <section id="solutions" class="band">
   <div class="wrap">
     <p class="kick rv">Solutions</p>
     <h2 data-split="w">Custom solutions I've designed and delivered</h2>
-    <p class="lead rv" style="margin-top:20px;--d:.2s">Each one started as a business process that standard SAP SD didn't handle. Six were built for real-estate developers, one for construction and one for airport ground handling.</p>
+    <p class="lead rv" style="margin-top:20px;--d:.2s">Each one started as a business process that standard SAP SD didn't handle.</p>
+    <div class="ind3">
+      <div class="rv" style="--d:.3s"><button class="i3" type="button" data-go="0" aria-label="Six built for real-estate developers: show the first one"><b>6</b><span>built for real-estate developers</span><i aria-hidden="true">→</i></button></div>
+      <div class="rv" style="--d:.4s"><button class="i3" type="button" data-go="6" aria-label="One built for construction: show it"><b>1</b><span>built for construction</span><i aria-hidden="true">→</i></button></div>
+      <div class="rv" style="--d:.5s"><button class="i3" type="button" data-go="7" aria-label="One built for airport ground handling: show it"><b>1</b><span>built for airport ground handling</span><i aria-hidden="true">→</i></button></div>
+    </div>
 
-    <p class="flowt rv">Where each solution sits in a real-estate sale</p>
-    <div class="flow">
-      <div style="--d:0.00s"><b>Booking</b><span>Salesforce to SAP integration</span><span>Brokerage module</span></div>
-      <div style="--d:0.25s"><b>Billing and collections</b><span>Assured returns</span></div>
-      <div style="--d:0.50s"><b>Changes after booking</b><span>Area change</span><span>Change in applicant</span></div>
-      <div style="--d:0.75s"><b>Exit</b><span>Unit cancellation</span></div>
+    <div class="stairbox">
+    <p class="flowt rv">How each solution gets built</p>
+    <ol class="stair" aria-label="How each solution gets built, in nine steps">
+      <li style="--i:0"><small>Step 1</small><b>Business process understanding</b><span>How the business really sells, bills and gets paid</span></li>
+      <li style="--i:1"><small>Step 2</small><b>Prototype showcasing</b><span>A working prototype shown to the business first</span></li>
+      <li style="--i:2"><small>Step 3</small><b>Confirmation of prototype working</b><span>The business confirms the prototype works for them</span></li>
+      <li style="--i:3"><small>Step 4</small><b>FSD creation</b><span>Functional specification from the confirmed prototype</span></li>
+      <li style="--i:4"><small>Step 5</small><b>ABAP development</b><span>Built in line with the FSD</span></li>
+      <li style="--i:5"><small>Step 6</small><b>Testing</b><span>Each piece tested as it is built</span></li>
+      <li style="--i:6"><small>Step 7</small><b>System integration testing</b><span>End to end, across SAP and connected systems</span></li>
+      <li style="--i:7"><small>Step 8</small><b>User acceptance testing</b><span>The business tests it and signs off</span></li>
+      <li style="--i:8"><small>Step 9</small><b>Go-Live</b><span>Cutover, user training and hypercare</span></li>
+    </ol>
     </div>
 
     <div class="deck rv" id="deck" tabindex="0" aria-label="Solutions. Scroll over the cards or use the arrow keys to flip through them">
+      <i class="dghost" style="--k:4" aria-hidden="true"></i><i class="dghost" style="--k:3" aria-hidden="true"></i><i class="dghost" style="--k:2" aria-hidden="true"></i><i class="dghost" style="--k:1" aria-hidden="true"></i>
       <article class="card hasacc">
         <div class="cv">
           <div class="pd">
@@ -604,6 +635,16 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 #industries{position:relative}
 .pin{position:relative;overflow:hidden;display:grid;padding:clamp(56px,8vw,110px) 0 clamp(40px,6vw,80px);background:radial-gradient(800px circle at 50% 62%,rgb(90 176 240/.12),transparent 65%),var(--bg)}
 .pin .head{max-width:1240px;width:100%;margin-inline:auto;padding-inline:max(5vw,16px);box-sizing:content-box}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ind2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:4px}
+.ind2>div{display:flex}
+.i2c{flex:1 1 auto;display:flex;align-items:center;gap:20px;padding:24px 26px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,#FFFFFF,#F7FAFD);box-shadow:0 1px 2px rgb(11 31 58/.04);transition:border-color .25s,box-shadow .25s,transform .25s}
+.i2c:hover{border-color:var(--acc);transform:translateY(-4px);box-shadow:0 22px 44px -26px rgb(21 101 192/.5)}
+.i2n{display:grid;place-items:center;flex:none;width:72px;height:72px;border-radius:20px;background:var(--acc);color:var(--on);font-family:var(--disp);font-size:40px;font-weight:800;line-height:1}
+.i2t{margin:0;font-family:var(--disp);font-size:clamp(24px,2.6vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.015em;color:var(--ink)}
+.i2s{margin:8px 0 0;color:var(--mute);font-size:16px}
+@media(max-width:860px){.ind2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.i2c{gap:14px;padding:18px}.i2n{width:52px;height:52px;border-radius:14px;font-size:28px}}
 .cfw{position:relative;display:grid;place-items:center;perspective:1400px;perspective-origin:50% 40%;margin-top:clamp(28px,4vw,48px);padding-block:10px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:20px}
 .cfw:active{cursor:grabbing}
 .cfw:focus-visible{outline:2px solid var(--acc2);outline-offset:4px}
@@ -636,18 +677,26 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 .dots button::before{content:"";width:9px;height:9px;border-radius:5px;background:#C9D6E6;transition:width .35s,background-color .35s}
 .dots button.on::before{width:24px;background:var(--acc)}
 .cf svg *{transform-box:fill-box}
-.cab{transform-origin:top;animation:cab 2.6s ease-in-out infinite alternate}
-.blk{animation:blk 2.6s ease-in-out infinite alternate}
-@keyframes cab{to{transform:scaleY(1.3)}}
-@keyframes blk{to{transform:translateY(15.6px)}}
-.fly{animation:fly 3.2s ease-in-out infinite alternate}
-@keyframes fly{from{transform:translate(-6px,4px)}to{transform:translate(6px,-5px)}}
-.tug{animation:tug 5s ease-in-out infinite alternate}
-@keyframes tug{from{transform:translateX(-40px)}}
+.cf svg [transform]{transform-box:view-box}
+.bob{animation:bob 2.2s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-6px)}}
+.trl{animation:trl 5s ease-in-out infinite alternate}
+@keyframes trl{from{transform:translateX(-50px)}}
+.bcn{animation:bcn 1.6s steps(1) infinite}
+@keyframes bcn{0%{opacity:.25}70%{opacity:1}85%{opacity:.25}}
+.bag{opacity:0;animation:bag 2.4s linear infinite}
+.bag.b2{animation-delay:1.2s}
+@keyframes bag{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(-33px,-18px)}}
 .lit{opacity:0;animation:lit 4.8s infinite;animation-delay:calc(var(--k)*.6s)}
 @keyframes lit{0%,35%{opacity:0}45%,85%{opacity:.95}100%{opacity:0}}
-.trk{animation:rumble .35s ease-in-out infinite alternate}
-@keyframes rumble{to{transform:translateY(-1.5px)}}
+.smk{opacity:0;animation:smk 3.6s ease-out infinite}
+.smk.s2{animation-delay:1.2s}.smk.s3{animation-delay:2.4s}
+@keyframes smk{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.55}100%{opacity:0;transform:translate(14px,-20px) scale(1.7)}}
+.kln{animation:kln 1.2s linear infinite}
+@keyframes kln{to{stroke-dashoffset:-28}}
+.rol{transform-origin:center;animation:spin 6s linear infinite}
+.sht{animation:sht 1.4s ease-in-out infinite alternate}
+@keyframes sht{to{transform:translateX(26px)}}
 .thr{stroke-dasharray:5 5;animation:thr 1.6s linear infinite}
 @keyframes thr{to{stroke-dashoffset:-40}}
 @media(max-width:700px){.cf h3{font-size:22px}.cf svg{height:130px}.pin h2{font-size:clamp(26px,7vw,34px)}}
@@ -656,20 +705,43 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
   <div class="pin">
     <div class="head">
       <p class="kick rv">Industries</p>
-      <h2 data-split="w">Deep in three industries, at home in five</h2>
-      <p class="lead rv" style="margin-top:18px;--d:.2s">Real estate, construction and airport ground handling are where I've built custom SAP SD solutions. Cement and textile round out the picture.</p>
+      <h2 class="sr">Deep in three industries, at home in five</h2>
+      <div class="ind2">
+        <div class="rv" style="--d:.1s"><div class="i2c">
+          <b class="i2n" aria-hidden="true">3</b>
+          <div>
+            <p class="i2t" aria-hidden="true">Deep in three industries</p>
+            <p class="i2s">Where I've built custom SAP SD solutions</p>
+          </div>
+        </div></div>
+        <div class="rv" style="--d:.22s"><div class="i2c">
+          <b class="i2n" aria-hidden="true">5</b>
+          <div>
+            <p class="i2t" aria-hidden="true">At home in five</p>
+            <p class="i2s">Cement and textile round out the picture</p>
+          </div>
+        </div></div>
+      </div>
     </div>
     <div class="cfw" id="cfw" tabindex="0" aria-label="Industries. Use the left and right arrow keys to browse">
       <div class="cfr" id="cfr">
         <article class="cf on" data-i="0" tabindex="-1">
           <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><pattern id="win" width="12" height="14" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="6" height="8" rx="1" fill="#081A33" opacity=".5"/></pattern></defs>
-        <rect x="0" y="150" width="320" height="30" fill="#0F2747"/>
-        <rect x="56" y="62" width="58" height="88" fill="#1D4E89"/><rect x="56" y="62" width="58" height="88" fill="url(#win)"/>
-        <rect x="118" y="24" width="66" height="126" fill="#5AB0F0"/><rect x="118" y="24" width="16" height="126" fill="#A9D8FF"/><rect x="118" y="24" width="66" height="126" fill="url(#win)"/>
-        <rect x="190" y="74" width="74" height="76" fill="#2F7BC8"/><rect x="190" y="74" width="74" height="76" fill="url(#win)"/>
-        <rect class="lit" style="--k:0" x="147" y="59" width="6" height="8" rx="1" fill="#FFF4D6"/><rect class="lit" style="--k:1" x="135" y="87" width="6" height="8" rx="1" fill="#FFF4D6"/><rect class="lit" style="--k:2" x="171" y="45" width="6" height="8" rx="1" fill="#FFF4D6"/><rect class="lit" style="--k:3" x="75" y="101" width="6" height="8" rx="1" fill="#FFF4D6"/><rect class="lit" style="--k:4" x="87" y="73" width="6" height="8" rx="1" fill="#FFF4D6"/><rect class="lit" style="--k:5" x="207" y="87" width="6" height="8" rx="1" fill="#FFF4D6"/><rect class="lit" style="--k:6" x="243" y="115" width="6" height="8" rx="1" fill="#FFF4D6"/><rect class="lit" style="--k:7" x="123" y="115" width="6" height="8" rx="1" fill="#FFF4D6"/><rect x="140" y="122" width="22" height="28" fill="#081A33"/>
-        <path d="M40 150h240" stroke="#E3F2FF" stroke-opacity=".35"/>
+        <rect x="0" y="140" width="320" height="40" fill="#0F2747"/>
+        <path d="M0 140h320" stroke="#E3F2FF" stroke-opacity=".25"/>
+        <rect x="36" y="44" width="50" height="96" fill="#1D4E89"/><rect x="36" y="44" width="8" height="96" fill="#2F7BC8" opacity=".6"/>
+        <rect x="42" y="50" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect class="lit" style="--k:0" x="56" y="50" width="8" height="7" rx="1" fill="#FFF4D6"/><rect x="70" y="50" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect x="42" y="64" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect x="56" y="64" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect class="lit" style="--k:1" x="70" y="64" width="8" height="7" rx="1" fill="#FFF4D6"/><rect x="42" y="78" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect x="56" y="78" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect x="70" y="78" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect class="lit" style="--k:2" x="42" y="92" width="8" height="7" rx="1" fill="#FFF4D6"/><rect x="56" y="92" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect x="70" y="92" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect x="42" y="106" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect class="lit" style="--k:3" x="56" y="106" width="8" height="7" rx="1" fill="#FFF4D6"/><rect x="70" y="106" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect x="42" y="120" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect x="56" y="120" width="8" height="7" rx="1" fill="#081A33" opacity=".45"/><rect class="lit" style="--k:4" x="70" y="120" width="8" height="7" rx="1" fill="#FFF4D6"/><rect x="33" y="59" width="56" height="2.5" fill="#5AB0F0"/><rect x="33" y="73" width="56" height="2.5" fill="#5AB0F0"/><rect x="33" y="87" width="56" height="2.5" fill="#5AB0F0"/><rect x="33" y="101" width="56" height="2.5" fill="#5AB0F0"/><rect x="33" y="115" width="56" height="2.5" fill="#5AB0F0"/><rect x="33" y="129" width="56" height="2.5" fill="#5AB0F0"/>
+        <rect x="94" y="66" width="42" height="74" fill="#2F7BC8"/><rect x="101" y="74" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/><rect x="113" y="74" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/><rect x="125" y="74" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/><rect x="101" y="88" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/><rect x="113" y="88" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/><rect x="125" y="88" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/><rect x="101" y="102" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/><rect x="113" y="102" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/><rect x="125" y="102" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/><rect x="101" y="116" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/><rect x="113" y="116" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/><rect x="125" y="116" width="7" height="7" rx="1" fill="#081A33" opacity=".4"/>
+        <rect x="110" y="124" width="12" height="16" fill="#081A33"/>
+        <circle cx="152" cy="128" r="9" fill="#2F7BC8"/><rect x="151" y="134" width="2.5" height="6" fill="#12305A"/>
+        <rect x="170" y="104" width="62" height="36" fill="#A9D8FF"/><path d="M164 106l37-26 37 26z" fill="#5AB0F0"/>
+        <rect x="194" y="118" width="14" height="22" rx="1.5" fill="#1D4E89"/>
+        <g fill="#FFF4D6"><rect x="176" y="112" width="11" height="10" rx="1"/><rect x="215" y="112" width="11" height="10" rx="1"/></g>
+        <g class="bob"><path d="M201 74c-10-11-13-15-13-21a13 13 0 0 1 26 0c0 6-3 10-13 21z" fill="#FFD27A"/><circle cx="201" cy="53" r="5" fill="#0B1F3A"/></g>
+        <circle cx="246" cy="129" r="8" fill="#2F7BC8"/><rect x="245" y="134" width="2.5" height="6" fill="#12305A"/>
+        <rect x="281" y="104" width="3" height="36" fill="#A9D8FF"/>
+        <rect x="258" y="88" width="50" height="20" rx="3" fill="#5AB0F0"/>
+        <text x="283" y="101.5" text-anchor="middle" font-family="'Plus Jakarta Sans',system-ui,sans-serif" font-size="8.5" font-weight="800" letter-spacing=".6" fill="#0B1F3A">BOOKED</text>
       </svg>
           <div class="cfb">
             <div class="tg"><span>Core expertise</span>Real estate</div>
@@ -682,17 +754,25 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
         </article>
         <article class="cf" data-i="1" tabindex="-1">
           <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect x="0" y="150" width="320" height="30" fill="#0F2747"/>
-        <rect x="88" y="26" width="12" height="124" fill="#5AB0F0"/>
-        <path d="M88 40l12 14M100 54l-12 14M88 68l12 14M100 82l-12 14M88 96l12 14M100 110l-12 14M88 124l12 14" stroke="#1D4E89" stroke-width="2"/>
-        <rect x="46" y="22" width="220" height="9" fill="#A9D8FF"/>
-        <rect x="46" y="31" width="26" height="16" fill="#1D4E89"/>
-        <rect x="84" y="31" width="20" height="16" fill="#E3F2FF"/>
-        <path d="M94 22L94 6" stroke="#5AB0F0" stroke-width="4"/>
-        <path class="cab" d="M232 31v52" stroke="#E3F2FF" stroke-width="1.5"/>
-        <rect class="blk" x="222" y="83" width="20" height="14" fill="#2F7BC8"/>
-        <rect x="170" y="104" width="112" height="46" fill="#163A66"/>
-        <path d="M170 119h112M170 134h112M198 104v46M226 104v46M254 104v46" stroke="#5AB0F0" stroke-opacity=".55"/>
+        <rect x="0" y="140" width="320" height="40" fill="#0F2747"/>
+        <path d="M0 140h320" stroke="#E3F2FF" stroke-opacity=".25"/>
+        <path d="M60 46v94M68 46v94" stroke="#5AB0F0" stroke-width="2.5"/><path d="M60 52l8 8M68 52l-8 8" stroke="#5AB0F0" stroke-width="1.2"/><path d="M60 60l8 8M68 60l-8 8" stroke="#5AB0F0" stroke-width="1.2"/><path d="M60 68l8 8M68 68l-8 8" stroke="#5AB0F0" stroke-width="1.2"/><path d="M60 76l8 8M68 76l-8 8" stroke="#5AB0F0" stroke-width="1.2"/><path d="M60 84l8 8M68 84l-8 8" stroke="#5AB0F0" stroke-width="1.2"/><path d="M60 92l8 8M68 92l-8 8" stroke="#5AB0F0" stroke-width="1.2"/><path d="M60 100l8 8M68 100l-8 8" stroke="#5AB0F0" stroke-width="1.2"/><path d="M60 108l8 8M68 108l-8 8" stroke="#5AB0F0" stroke-width="1.2"/><path d="M60 116l8 8M68 116l-8 8" stroke="#5AB0F0" stroke-width="1.2"/><path d="M60 124l8 8M68 124l-8 8" stroke="#5AB0F0" stroke-width="1.2"/>
+        <rect x="28" y="44" width="228" height="5" fill="#A9D8FF"/>
+        <rect x="30" y="49" width="20" height="12" fill="#1D4E89"/>
+        <path d="M64 30L36 44M64 30l100 14M64 30v14" stroke="#A9D8FF" stroke-width="1.5"/>
+        <rect x="56" y="49" width="16" height="11" rx="1.5" fill="#E3F2FF"/><rect x="59" y="51.5" width="9" height="5" fill="#081A33" opacity=".55"/>
+        <g class="trl"><rect x="196" y="49" width="14" height="5" fill="#2F7BC8"/><path d="M203 54v14" stroke="#E3F2FF" stroke-width="1.2"/>
+        <path d="M199 68h8l-4 4z" fill="#FFD27A"/><rect x="183" y="72" width="40" height="6" rx="1" fill="#FFD27A"/></g>
+        <rect x="150" y="72" width="5" height="68" fill="#5AB0F0"/><rect x="186" y="72" width="5" height="68" fill="#5AB0F0"/><rect x="222" y="72" width="5" height="68" fill="#5AB0F0"/><rect x="258" y="94" width="5" height="46" fill="#5AB0F0"/>
+        <rect x="146" y="117" width="86" height="4" fill="#A9D8FF"/><rect x="146" y="94" width="86" height="4" fill="#A9D8FF"/><rect x="146" y="71" width="54" height="4" fill="#A9D8FF"/><rect x="155" y="121" width="31" height="19" fill="#2F7BC8"/><rect x="191" y="121" width="31" height="19" fill="#2F7BC8"/><rect x="155" y="98" width="31" height="19" fill="#2F7BC8"/>
+        <path d="M266 94v46M280 94v46M266 104h14M266 118h14M266 132h14" stroke="#2F7BC8" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <rect x="120" y="113" width="17" height="19" rx="2" fill="#1D4E89"/><rect x="127" y="116" width="8" height="6" rx="1" fill="#A9D8FF"/>
+        <rect x="76" y="128" width="62" height="6" fill="#12305A"/>
+        <ellipse cx="97" cy="117" rx="19" ry="11" fill="#5AB0F0" transform="rotate(-10 97 117)"/>
+        <path class="kln" d="M82 121l29-8" stroke="#2F7BC8" stroke-width="3" stroke-dasharray="5 6"/>
+        <g fill="#081A33"><circle cx="85" cy="136" r="5"/><circle cx="101" cy="136" r="5"/><circle cx="128" cy="136" r="5"/></g>
+        <g fill="#FFD27A"><path d="M290 140l3.2-9 3.2 9z"/><path d="M304 140l3.2-9 3.2 9z"/></g>
+        <path d="M291.6 136h3.2M305.6 136h3.2" stroke="#0B1F3A" stroke-width="1.2"/>
       </svg>
           <div class="cfb">
             <div class="tg"><span>Core expertise</span>Construction</div>
@@ -705,17 +785,42 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
         </article>
         <article class="cf" data-i="2" tabindex="-1">
           <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect x="0" y="150" width="320" height="30" fill="#0F2747"/>
-        <path d="M40 150h240" stroke="#E3F2FF" stroke-opacity=".3" stroke-dasharray="14 10"/>
-        <g class="fly"><path d="M70 46L58 16h18l30 30z" fill="#5AB0F0"/>
-        <path d="M44 74q0-28 30-28h168q32 0 48 14q-16 14-48 14H74q-30 0-30 0z" fill="#A9D8FF"/>
-        <path d="M44 74h246q-14 12-48 12H74q-30 0-30-12z" fill="#3E8FD8"/>
-        <path d="M130 70h56l-36 42h-22z" fill="#5AB0F0"/>
-        <g fill="#081A33" opacity=".55"><circle cx="110" cy="60" r="3"/><circle cx="124" cy="60" r="3"/><circle cx="138" cy="60" r="3"/><circle cx="152" cy="60" r="3"/><circle cx="166" cy="60" r="3"/><circle cx="180" cy="60" r="3"/><circle cx="194" cy="60" r="3"/><circle cx="208" cy="60" r="3"/></g>
-        <path d="M256 54q14 0 22 8h-22z" fill="#081A33" opacity=".6"/></g>
-        <g class="tug"><rect x="196" y="126" width="44" height="18" rx="3" fill="#2F7BC8"/><rect x="226" y="116" width="14" height="12" fill="#E3F2FF"/>
-        <rect x="248" y="130" width="36" height="12" fill="#1D4E89"/>
-        <g fill="#081A33"><circle cx="206" cy="146" r="5"/><circle cx="232" cy="146" r="5"/><circle cx="256" cy="146" r="4"/><circle cx="276" cy="146" r="4"/></g></g>
+        <rect x="0" y="133" width="320" height="47" fill="#0F2747"/>
+        <path d="M0 133h320" stroke="#E3F2FF" stroke-opacity=".25"/>
+        <path d="M12 150h296" stroke="#FFD27A" stroke-opacity=".35" stroke-dasharray="14 10"/>
+        <path d="M50 82L38 50h17l30 32z" fill="#5AB0F0"/>
+        <path d="M56 104L46 86q-2-6 6-6h186q24 0 38 12q-14 12-38 12z" fill="#A9D8FF"/>
+        <path d="M49 95h227q-14 9-38 9H56z" fill="#3E8FD8"/>
+        <path d="M46 91l-16 6h30z" fill="#5AB0F0"/>
+        <g fill="#081A33" opacity=".55"><circle cx="100" cy="88" r="2.2"/><circle cx="112" cy="88" r="2.2"/><circle cx="124" cy="88" r="2.2"/><circle cx="136" cy="88" r="2.2"/><circle cx="148" cy="88" r="2.2"/><circle cx="160" cy="88" r="2.2"/><circle cx="172" cy="88" r="2.2"/><circle cx="184" cy="88" r="2.2"/><circle cx="196" cy="88" r="2.2"/><circle cx="208" cy="88" r="2.2"/><circle cx="220" cy="88" r="2.2"/><circle cx="232" cy="88" r="2.2"/></g>
+        <path d="M254 84q12 0 18 6h-18z" fill="#081A33" opacity=".6"/>
+        <rect x="80" y="83" width="7" height="13" rx="1.5" fill="none" stroke="#E3F2FF" stroke-opacity=".85"/>
+        <rect x="190" y="96" width="13" height="7" rx="1" fill="#1D4E89"/>
+        <path d="M118 99h66l-34 19h-22z" fill="#5AB0F0"/>
+        <rect x="136" y="107" width="30" height="11" rx="5.5" fill="#2F7BC8"/>
+        <ellipse cx="165" cy="112.5" rx="2.5" ry="5" fill="#081A33"/>
+        <path d="M151 104v22M252 104v22" stroke="#081A33" stroke-width="3"/>
+        <g fill="#081A33"><circle cx="146" cy="128" r="5"/><circle cx="157" cy="128" r="5"/><circle cx="252" cy="128.5" r="4.5"/></g>
+        <g fill="#FFD27A"><path d="M137 133l4-5 3 5z"/><path d="M243 133l4-5 3 5z"/></g>
+        <circle class="bcn" cx="160" cy="79" r="2.6" fill="#FF8A7A"/>
+        <path d="M84 96L58 124h9l25-28z" fill="#E3F2FF"/>
+        <path d="M64 119l4 1M69 113l4 1M74 108l4 1M79 102l4 1" stroke="#2F7BC8" stroke-width="1.5"/>
+        <path d="M84 96h10" stroke="#E3F2FF" stroke-width="2.5"/>
+        <rect x="40" y="121" width="46" height="8" rx="2" fill="#2F7BC8"/>
+        <rect x="28" y="112" width="15" height="17" rx="2.5" fill="#1D4E89"/><rect x="30.5" y="114.5" width="9" height="6" rx="1" fill="#A9D8FF"/>
+        <g fill="#081A33"><circle cx="38" cy="130" r="3.5"/><circle cx="78" cy="130" r="3.5"/></g>
+        <path d="M196 101L238 124l3-4-42-23z" fill="#E3F2FF"/>
+        <g class="bag"><rect x="230" y="114" width="7" height="5" rx="1" fill="#2F7BC8"/></g>
+        <g class="bag b2"><rect x="230" y="114" width="7" height="5" rx="1" fill="#1D4E89"/></g>
+        <rect x="214" y="121" width="32" height="8" rx="2" fill="#2F7BC8"/>
+        <g fill="#081A33"><circle cx="221" cy="130" r="3.5"/><circle cx="239" cy="130" r="3.5"/></g>
+        <rect x="270" y="118" width="22" height="11" rx="1.5" fill="#1D4E89"/>
+        <g fill="#A9D8FF"><rect x="272.5" y="113" width="7" height="5" rx="1"/><rect x="281.5" y="112" width="8" height="6" rx="1"/></g>
+        <path d="M292 125h6" stroke="#5AB0F0" stroke-width="1.5"/>
+        <rect x="298" y="120" width="26" height="10" rx="2" fill="#2F7BC8"/><rect x="304" y="111" width="10" height="10" rx="1.5" fill="#E3F2FF"/>
+        <g fill="#081A33"><circle cx="275" cy="130.5" r="3"/><circle cx="287" cy="130.5" r="3"/><circle cx="303" cy="130.5" r="3.5"/><circle cx="318" cy="130.5" r="3.5"/></g>
+        <g fill="#FFD27A"><path d="M262 133l3.2-9 3.2 9z"/><path d="M108 133l3.2-9 3.2 9z"/></g>
+        <path d="M263.6 129h3.2M109.6 129h3.2" stroke="#0B1F3A" stroke-width="1.2"/>
       </svg>
           <div class="cfb">
             <div class="tg"><span>Core expertise</span>Airport ground handling</div>
@@ -728,16 +833,21 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
         </article>
         <article class="cf sm" data-i="3" tabindex="-1">
           <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect x="0" y="150" width="320" height="30" fill="#0F2747"/>
-        <rect x="40" y="38" width="34" height="84" fill="#5AB0F0"/><ellipse cx="57" cy="38" rx="17" ry="7" fill="#A9D8FF"/><path d="M57 122l-11 16M46 138h22M57 122l11 16" stroke="#1D4E89" stroke-width="3"/>
-        <rect x="80" y="50" width="34" height="72" fill="#2F7BC8"/><ellipse cx="97" cy="50" rx="17" ry="7" fill="#5AB0F0"/><path d="M97 122l-11 16M86 138h22M97 122l11 16" stroke="#1D4E89" stroke-width="3"/>
-        <path d="M40 20h80v8H40z" fill="#1D4E89"/><path d="M57 28v3M97 28v15" stroke="#1D4E89" stroke-width="3"/>
-        <g class="trk"><rect x="150" y="132" width="128" height="8" fill="#12305A"/>
-        <ellipse cx="194" cy="110" rx="40" ry="22" fill="#5AB0F0" transform="rotate(-12 194 110)"/>
-        <path d="M168 104l14 22M188 96l12 26M208 92l10 26" stroke="#A9D8FF" stroke-width="4"/>
-        <path d="M244 104h26l12 16v12h-38z" fill="#A9D8FF"/><path d="M250 109h16l7 10h-23z" fill="#081A33" opacity=".55"/>
-        <g fill="#081A33"><circle cx="172" cy="144" r="9"/><circle cx="200" cy="144" r="9"/><circle cx="264" cy="144" r="9"/></g>
-        <g fill="#163A66"><circle cx="172" cy="144" r="3.5"/><circle cx="200" cy="144" r="3.5"/><circle cx="264" cy="144" r="3.5"/></g></g>
+        <rect x="0" y="146" width="320" height="34" fill="#0F2747"/>
+        <path d="M0 146h320" stroke="#E3F2FF" stroke-opacity=".25"/>
+        <rect x="34" y="40" width="40" height="106" fill="#1D4E89"/>
+        <path d="M34 68h40M34 96h40M34 124h40" stroke="#2F7BC8" stroke-width="2"/>
+        <rect x="44" y="46" width="20" height="9" fill="#5AB0F0"/><path d="M44 55l10 13 10-13z" fill="#A9D8FF"/><rect x="44" y="74" width="20" height="9" fill="#5AB0F0"/><path d="M44 83l10 13 10-13z" fill="#A9D8FF"/><rect x="44" y="102" width="20" height="9" fill="#5AB0F0"/><path d="M44 111l10 13 10-13z" fill="#A9D8FF"/>
+        <g fill="#A9D8FF"><circle class="smk" cx="87" cy="40" r="6"/><circle class="smk s2" cx="87" cy="40" r="6"/><circle class="smk s3" cx="87" cy="40" r="6"/></g>
+        <rect x="82" y="44" width="10" height="62" fill="#2F7BC8"/><rect x="82" y="44" width="10" height="5" fill="#A9D8FF"/>
+        <g fill="#12305A"><rect x="106" y="124" width="8" height="22"/><rect x="152" y="129" width="8" height="17"/><rect x="196" y="134" width="8" height="12"/></g>
+        <g transform="rotate(6.5 144 116)"><rect x="72" y="108" width="142" height="17" rx="8.5" fill="#5AB0F0"/>
+        <path class="kln" d="M80 116.5h126" stroke="#2F7BC8" stroke-width="3" stroke-dasharray="6 8"/>
+        <g fill="#A9D8FF"><rect x="104" y="105" width="6" height="23" rx="2"/><rect x="150" y="105" width="6" height="23" rx="2"/><rect x="194" y="105" width="6" height="23" rx="2"/></g></g>
+        <path d="M212 124L232 74" stroke="#A9D8FF" stroke-width="4" stroke-linecap="round"/>
+        <rect x="228" y="66" width="40" height="80" fill="#2F7BC8"/><path d="M228 66l20-14 20 14z" fill="#A9D8FF"/>
+        <path d="M228 90h40M228 114h40" stroke="#1D4E89" stroke-width="2"/><rect x="228" y="66" width="9" height="80" fill="#5AB0F0" opacity=".5"/>
+        <rect x="274" y="137" width="13" height="9" rx="3" fill="#E3F2FF"/><path d="M277 141.5h7" stroke="#5AB0F0" stroke-width="1.5"/><rect x="289" y="137" width="13" height="9" rx="3" fill="#E3F2FF"/><path d="M292 141.5h7" stroke="#5AB0F0" stroke-width="1.5"/><rect x="304" y="137" width="13" height="9" rx="3" fill="#E3F2FF"/><path d="M307 141.5h7" stroke="#5AB0F0" stroke-width="1.5"/><rect x="281.5" y="128" width="13" height="9" rx="3" fill="#E3F2FF"/><path d="M284.5 132.5h7" stroke="#5AB0F0" stroke-width="1.5"/><rect x="296.5" y="128" width="13" height="9" rx="3" fill="#E3F2FF"/><path d="M299.5 132.5h7" stroke="#5AB0F0" stroke-width="1.5"/><rect x="289" y="119" width="13" height="9" rx="3" fill="#E3F2FF"/><path d="M292 123.5h7" stroke="#5AB0F0" stroke-width="1.5"/>
       </svg>
           <div class="cfb">
             <div class="tg"><span>Also worked in</span></div>
@@ -747,16 +857,22 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
         </article>
         <article class="cf sm" data-i="4" tabindex="-1">
           <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect x="0" y="150" width="320" height="30" fill="#0F2747"/>
-        <rect x="52" y="44" width="52" height="96" fill="#5AB0F0"/>
-        <path d="M52 52h52M52 60h52M52 68h52M52 76h52M52 84h52M52 92h52M52 100h52M52 108h52M52 116h52M52 124h52M52 132h52" stroke="#2F7BC8" stroke-width="2"/>
-        <rect x="52" y="44" width="12" height="96" fill="#A9D8FF" opacity=".6"/>
-        <rect x="42" y="34" width="72" height="10" rx="2" fill="#1D4E89"/><rect x="42" y="140" width="72" height="10" rx="2" fill="#1D4E89"/>
-        <path class="thr" d="M104 70q40 -10 60 20" fill="none" stroke="#E3F2FF" stroke-width="1.5"/>
-        <ellipse cx="190" cy="58" rx="16" ry="26" fill="#2F7BC8"/><ellipse cx="190" cy="58" rx="7" ry="12" fill="#12305A"/>
-        <path d="M190 32h60q-14 26 0 52h-60" fill="#A9D8FF"/>
-        <path d="M190 84h60q34 20 30 66h-58q6 -40 -32 -66z" fill="#5AB0F0"/>
-        <path d="M216 104q10 20 8 46M244 100q12 22 10 50" stroke="#A9D8FF" stroke-width="2" fill="none"/>
+        <rect x="0" y="146" width="320" height="34" fill="#0F2747"/>
+        <path d="M0 146h320" stroke="#E3F2FF" stroke-opacity=".25"/>
+        <path d="M30 44v102M74 44v102M26 44h52M30 72h44M30 102h44M30 132h44" stroke="#1D4E89" stroke-width="3"/>
+        <path d="M35 68l3-14h8l3 14z" fill="#5AB0F0"/><rect x="40.5" y="68" width="3" height="4" fill="#12305A"/><path d="M55 68l3-14h8l3 14z" fill="#A9D8FF"/><rect x="60.5" y="68" width="3" height="4" fill="#12305A"/><path d="M35 98l3-14h8l3 14z" fill="#A9D8FF"/><rect x="40.5" y="98" width="3" height="4" fill="#12305A"/><path d="M55 98l3-14h8l3 14z" fill="#5AB0F0"/><rect x="60.5" y="98" width="3" height="4" fill="#12305A"/><path d="M35 128l3-14h8l3 14z" fill="#5AB0F0"/><rect x="40.5" y="128" width="3" height="4" fill="#12305A"/><path d="M55 128l3-14h8l3 14z" fill="#A9D8FF"/><rect x="60.5" y="128" width="3" height="4" fill="#12305A"/>
+        <path class="thr" d="M42 54Q100 73.0 148 80" fill="none" stroke="#E3F2FF" stroke-opacity=".75" stroke-width="1.2"/><path class="thr" d="M62 54Q100 73.0 148 85" fill="none" stroke="#E3F2FF" stroke-opacity=".75" stroke-width="1.2"/><path class="thr" d="M42 84Q100 88.0 148 90" fill="none" stroke="#E3F2FF" stroke-opacity=".75" stroke-width="1.2"/><path class="thr" d="M62 84Q100 88.0 148 95" fill="none" stroke="#E3F2FF" stroke-opacity=".75" stroke-width="1.2"/><path class="thr" d="M42 114Q100 103.0 148 100" fill="none" stroke="#E3F2FF" stroke-opacity=".75" stroke-width="1.2"/><path class="thr" d="M62 114Q100 103.0 148 105" fill="none" stroke="#E3F2FF" stroke-opacity=".75" stroke-width="1.2"/>
+        <path d="M134 50v96M180 50v96M128 50h58" stroke="#2F7BC8" stroke-width="5" stroke-linecap="round"/>
+        <path d="M148 64v62M154 64v62M160 64v62M166 64v62" stroke="#A9D8FF" stroke-width="1.5"/>
+        <rect x="144" y="60" width="26" height="4" fill="#5AB0F0"/><rect x="144" y="126" width="26" height="4" fill="#5AB0F0"/>
+        <rect class="sht" x="138" y="96" width="12" height="5" rx="2.5" fill="#FFD27A"/>
+        <rect x="174" y="88" width="8" height="8" fill="#5AB0F0"/><rect x="174" y="96" width="8" height="8" fill="#A9D8FF"/><rect x="174" y="104" width="8" height="8" fill="#5AB0F0"/><rect x="182" y="88" width="8" height="8" fill="#A9D8FF"/><rect x="182" y="96" width="8" height="8" fill="#5AB0F0"/><rect x="182" y="104" width="8" height="8" fill="#A9D8FF"/><rect x="190" y="88" width="8" height="8" fill="#5AB0F0"/><rect x="190" y="96" width="8" height="8" fill="#A9D8FF"/><rect x="190" y="104" width="8" height="8" fill="#5AB0F0"/><rect x="198" y="88" width="8" height="8" fill="#A9D8FF"/><rect x="198" y="96" width="8" height="8" fill="#5AB0F0"/><rect x="198" y="104" width="8" height="8" fill="#A9D8FF"/><rect x="206" y="88" width="8" height="8" fill="#5AB0F0"/><rect x="206" y="96" width="8" height="8" fill="#A9D8FF"/><rect x="206" y="104" width="8" height="8" fill="#5AB0F0"/><rect x="214" y="88" width="8" height="8" fill="#A9D8FF"/><rect x="214" y="96" width="8" height="8" fill="#5AB0F0"/><rect x="214" y="104" width="8" height="8" fill="#A9D8FF"/><rect x="222" y="88" width="8" height="8" fill="#5AB0F0"/><rect x="222" y="96" width="8" height="8" fill="#A9D8FF"/><rect x="222" y="104" width="8" height="8" fill="#5AB0F0"/><rect x="230" y="88" width="8" height="8" fill="#A9D8FF"/><rect x="230" y="96" width="8" height="8" fill="#5AB0F0"/><rect x="230" y="104" width="8" height="8" fill="#A9D8FF"/><rect x="238" y="88" width="8" height="8" fill="#5AB0F0"/><rect x="238" y="96" width="8" height="8" fill="#A9D8FF"/><rect x="238" y="104" width="8" height="8" fill="#5AB0F0"/>
+        <path d="M174 88h72M174 112h72" stroke="#1D4E89" stroke-width="1"/>
+        <circle cx="262" cy="100" r="24" fill="#2F7BC8"/>
+        <g class="rol" fill="none" stroke="#A9D8FF" stroke-width="1.5" stroke-dasharray="10 6"><circle cx="262" cy="100" r="18"/><circle cx="262" cy="100" r="11"/></g>
+        <circle cx="262" cy="100" r="4" fill="#12305A"/>
+        <path d="M252 124l-4 22M272 124l4 22" stroke="#1D4E89" stroke-width="3"/>
+        <g><rect x="282" y="136" width="34" height="10" rx="2" fill="#5AB0F0"/><rect x="285" y="127" width="30" height="9" rx="2" fill="#A9D8FF"/><rect x="283" y="119" width="32" height="8" rx="2" fill="#2F7BC8"/></g>
       </svg>
           <div class="cfb">
             <div class="tg"><span>Also worked in</span></div>
@@ -772,35 +888,6 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
       <button class="ar" id="cfn" type="button" aria-label="Next industry">→</button>
     </div>
     <p class="hint"><span class="m">Scroll with the cursor on the cards to move through the industries. Move the cursor off the cards to scroll the page.</span><span class="t">Swipe sideways on the cards to move through the industries.</span></p>
-  </div>
-</section>
-
-<style>
-#approach{background:var(--bg2);border-block:1px solid var(--line)}
-.sline{height:2px;margin-top:44px;background:var(--line);border-radius:2px;overflow:hidden}
-.sline i{display:block;height:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px}
-.steps div.on{border-color:var(--acc);box-shadow:0 22px 44px -24px rgb(21 101 192/.35)}
-.steps div.on b{color:var(--acc)}
-.steps div{position:relative;padding:26px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
-.steps div::after{content:"";position:absolute;top:50%;right:-15px;width:8px;height:8px;border-top:2px solid var(--acc);border-right:2px solid var(--acc);transform:translateY(-50%) rotate(45deg)}
-.steps div:last-child::after{display:none}
-.steps b{display:block;font-family:var(--disp);font-size:21px;margin-bottom:10px}
-.steps p{color:var(--mute);font-size:15px}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div::after{display:none}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="approach" class="band">
-  <div class="wrap">
-    <p class="kick rv">Approach</p>
-    <h2 data-split="w">From the first workshop to go-live</h2>
-    <div class="sline" aria-hidden="true"><i id="sline"></i></div>
-    <div class="steps">
-      <div class="rv" style="--d:0.00s"><b>Understand</b><p>Workshops with sales, finance and operations to map how the business really sells.</p></div>
-      <div class="rv" style="--d:0.15s"><b>Design</b><p>Fit-gap, solution options and functional specifications the team can build from.</p></div>
-      <div class="rv" style="--d:0.30s"><b>Build and test</b><p>Working alongside developers, then unit, integration and user acceptance testing.</p></div>
-      <div class="rv" style="--d:0.45s"><b>Go live and support</b><p>Cutover, user training and hypercare until the process runs on its own.</p></div>
-    </div>
   </div>
 </section>
 
@@ -893,7 +980,7 @@ footer a{text-decoration:none}
   });
 
   /* reveal on scroll */
-  const targets = $$('.rv,.split,.ring,.flow,.card');
+  const targets = $$('.rv,.split,.ring,.stair,.card');
   const reveal = () => {
     if (!('IntersectionObserver' in window)) { targets.forEach(t => t.classList.add('in')); startRing(); return; }
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -960,7 +1047,7 @@ footer a{text-decoration:none}
     const nio = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + e.target.id));
     }), { rootMargin: '-45% 0px -50% 0px' });
-    ['about', 'solutions', 'industries', 'approach', 'contact'].forEach(id => { const el = document.getElementById(id); el && nio.observe(el); });
+    ['about', 'solutions', 'industries', 'contact'].forEach(id => { const el = document.getElementById(id); el && nio.observe(el); });
   }
 
   /* marquee speeds up while scrolling */
@@ -1316,6 +1403,12 @@ footer a{text-decoration:none}
     const dp = $('#dp'), dn = $('#dn');
     if (dp) dp.addEventListener('click', () => dk.go(dk.t - 1));
     if (dn) dn.addEventListener('click', () => dk.go(dk.t + 1));
+    /* the three industry cards above jump the deck to that industry's first solution */
+    $$('.i3').forEach(b => b.addEventListener('click', () => {
+      dk.go(+b.dataset.go || 0);
+      const r = deckEl.getBoundingClientRect();
+      scrollTo({ top: scrollY + r.top - Math.max(navH() + 24, (innerHeight - r.height) / 2), behavior: rm ? 'auto' : 'smooth' });
+    }));
   }
   cards.forEach(c => c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect();
@@ -1373,16 +1466,6 @@ footer a{text-decoration:none}
     if (cfn) cfn.addEventListener('click', () => cf.go(cf.t + 1));
   }
 
-  /* approach progress line */
-  const steps = $('.steps'), sline = $('#sline'), sd = steps ? [...steps.children] : [];
-  const approach = () => {
-    if (!steps || !sline) return;
-    const r = steps.getBoundingClientRect();
-    const p = clamp((innerHeight * 0.92 - r.top) / (innerHeight * 0.55), 0, 1);
-    sline.style.transform = `scaleX(${p.toFixed(3)})`;
-    sd.forEach((x, k) => x.classList.toggle('on', p >= (k + 1) / sd.length - 0.1));
-  };
-
   /* one scroll loop for everything */
   const bar = $('#bar');
   let lastY = scrollY, queued = false;
@@ -1392,7 +1475,6 @@ footer a{text-decoration:none}
     const max = d.scrollHeight - innerHeight;
     if (bar) bar.style.transform = `scaleX(${max > 0 ? (y / max).toFixed(4) : 0})`;
     if (!rm && ring && y < innerHeight * 1.3) ring.style.transform = `translateY(${(y * 0.14).toFixed(1)}px) rotate(${(y * 0.025).toFixed(2)}deg)`;
-    approach();
     if (!rm && v > 2) boost(v);
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
